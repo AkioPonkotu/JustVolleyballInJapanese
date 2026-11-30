@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-11-30T20:03:55.0596884+09:00",
+  "previous_check": "2026-11-30T12:22:40.453245+09:00",
+  "installed_build_id": "26937150",
+  "patch_target_build_id": "26937150",
+  "public_build_id": "26937150",
+  "public_build_updated_utc": "2026-11-26T02:29:38Z",
+  "recent_official_announcements": [
+    {
+      "title": "1.0.4.3",
+      "date_utc": "2026-11-26T02:31:06.0000000Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852983692"
+    },
+    {
+      "title": "1.0.4.2 Hotfix",
+      "date_utc": "2026-11-25T15:18:02.0000000Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852981604"
+    },
+    {
+      "title": "1.0.4 Patch notes",
+      "date_utc": "2026-11-25T14:36:31.0000000Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852981448"
+    },
+    {
+      "title": "The Steam Awards 2026",
+      "date_utc": "2026-11-24T22:17:27.0000000Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110448026"
+    },
+    {
+      "title": "Ranked, Additonal Music, Bug fixes - Future Update Yapping",
+      "date_utc": "2026-11-22T16:12:27.0000000Z",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110438848"
+    }
+  ],
+  "sources": {
+    "official_news": "https://steamcommunity.com/app/5037200/allnews/",
+    "official_news_api": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=5037200&count=5&maxlength=0",
+    "public_build": "https://steamdb.info/app/5037200/depots/",
+    "installed_manifest": "F:/SteamLibrary/steamapps/appmanifest_5037200.acf"
+  },
+  "hashes": {
+    "exe": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
+    "original_pck_backup": "f72ea5884cfab90be24ba35e83693325e1e0f75d4d767de53a627f5f6f68d583",
+    "installed_patched_pck": "3c5344b1ad9445e86f62a37a537b56b8bfce4b99ad6802f51e0c21628cd03d09"
+  },
+  "checks": {
+    "patch_target_matches_installed_and_public": true,
+    "original_exe_and_pck_match_package": true,
+    "installed_hash_matches_receipt": true,
+    "game_hashes_unchanged_since_previous_check": true
+  },
+  "conclusion": "No newer public build or official patch announcement since the previous run. Identical game file hashes retain the previously verified Japanese patch state; no code or payload update required.",
+  "game_files_modified": false,
+  "runtime_test": "Not run; hash and build checks only. Prior resource verification was not repeated because complete game file hashes are unchanged."
+}
