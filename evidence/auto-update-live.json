@@ -1,0 +1,64 @@
+{
+  "release_sequence": 1796175722,
+  "versions": {
+    "apply_protocol": 1,
+    "bootstrap": "1.0.0",
+    "engine": "1.0.2",
+    "helper": "1.0.0",
+    "loader": "10.1.0",
+    "translation": "1.0.5.1"
+  },
+  "real_signed_download": true,
+  "translation_replaced": true,
+  "engine_and_dll_replaced": true,
+  "restart_preserved_arguments": true,
+  "subsequent_launch_no_update": true,
+  "disable_kept_translation": true,
+  "uninstall_restored_original": true,
+  "events": [
+    {
+      "time": 1796175904.582721,
+      "event": "manual-action",
+      "action": "--install",
+      "auto": true
+    },
+    {
+      "time": 1796175905.7609189,
+      "event": "launch-check",
+      "parent": 17100
+    },
+    {
+      "time": 1796175907.912888,
+      "event": "restart-requested"
+    },
+    {
+      "time": 1796175918.9228032,
+      "event": "update-applied",
+      "versions": {
+        "apply_protocol": 1,
+        "bootstrap": "1.0.0",
+        "engine": "1.0.2",
+        "helper": "1.0.0",
+        "loader": "10.1.0",
+        "translation": "1.0.5.1"
+      }
+    },
+    {
+      "time": 1796175918.9248018,
+      "event": "helper-finished"
+    },
+    {
+      "time": 1796175918.9309986,
+      "event": "game-restarted"
+    },
+    {
+      "time": 1796175927.8387675,
+      "event": "launch-check",
+      "parent": 1876
+    },
+    {
+      "time": 1796175930.2474046,
+      "event": "up-to-date"
+    }
+  ]
+}

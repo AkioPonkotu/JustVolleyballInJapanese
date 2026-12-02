@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-02",
+  "steam_app_id": "5037200",
+  "game_build_id": "27074217",
+  "normal_steam_launch": {
+    "game_pid": 16148,
+    "parent_pid": 4384,
+    "parent_name": "steam",
+    "japanese_menu_observed": true,
+    "keyboard_input_worked": true
+  },
+  "steam_launch_with_runtime_update": {
+    "original_game_pid": 14680,
+    "restarted_game_pid": 25776,
+    "engine_before": "1.0.0",
+    "engine_after": "1.0.2",
+    "restarted_japanese_title_and_menu_observed": true,
+    "restart_loop": false
+  },
+  "installed_state": {
+    "enabled": true,
+    "versions": {
+      "apply_protocol": 1,
+      "bootstrap": "1.0.0",
+      "engine": "1.0.2",
+      "helper": "1.0.0",
+      "loader": "10.1.0",
+      "translation": "1.0.5.1"
+    },
+    "all_runtime_hashes_match_signed_release": true,
+    "patch_and_backup_match_receipt": true,
+    "pending_transaction": false
+  },
+  "release": "https://github.com/AkioPonkotu/JustVolleyballInJapanese/releases/tag/build-18-1",
+  "ci": "https://github.com/AkioPonkotu/JustVolleyballInJapanese/actions/runs/46789160261",
+  "events": [
+    {
+      "time": 1796175677.0014262,
+      "event": "manual-action",
+      "action": "--install",
+      "auto": true
+    },
+    {
+      "time": 1796175710.6675777,
+      "event": "launch-check",
+      "parent": 10576
+    },
+    {
+      "time": 1796175713.5209396,
+      "event": "up-to-date"
+    },
+    {
+      "time": 1796175772.305761,
+      "event": "launch-check",
+      "parent": 16148
+    },
+    {
+      "time": 1796175774.6459167,
+      "event": "up-to-date"
+    },
+    {
+      "time": 1796176027.2242794,
+      "event": "launch-check",
+      "parent": 14680
+    },
+    {
+      "time": 1796176030.7686954,
+      "event": "restart-requested"
+    },
+    {
+      "time": 1796176036.751244,
+      "event": "update-applied",
+      "versions": {
+        "apply_protocol": 1,
+        "bootstrap": "1.0.0",
+        "engine": "1.0.2",
+        "helper": "1.0.0",
+        "loader": "10.1.0",
+        "translation": "1.0.5.1"
+      }
+    },
+    {
+      "time": 1796176036.7533267,
+      "event": "helper-finished"
+    },
+    {
+      "time": 1796176036.7617779,
+      "event": "game-restarted"
+    }
+  ]
+}

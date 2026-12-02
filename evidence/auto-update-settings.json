@@ -1,0 +1,17 @@
+{
+  "installer_sha256": "5e592163ab0842b0a772ea3c285ecfc19649113fd2885497336def940ea6ec31",
+  "versions": {
+    "bootstrap": "1.0.0",
+    "loader": "10.1.0",
+    "engine": "1.0.2",
+    "helper": "1.0.0",
+    "translation": "1.0.5.1",
+    "apply_protocol": 1
+  },
+  "no_python_or_uv_on_path": true,
+  "enable_auto_update": true,
+  "disable_after_unsupported_game_update": true,
+  "disabled_removed_tools_and_cache": true,
+  "disable_kept_game_and_translation": true,
+  "uninstall_restored_original": true
+}
