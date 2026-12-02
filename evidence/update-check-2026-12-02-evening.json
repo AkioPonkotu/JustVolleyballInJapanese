@@ -1,0 +1,429 @@
+{
+  "checked_at": "2026-12-02T17:56:26.095058+09:00",
+  "installed_build_id": "27080244",
+  "patch_target_build_id": "27074217",
+  "public_branch": {
+    "buildid": "27080244",
+    "timebuildupdated": "1796192122",
+    "timeupdated": "1796192329"
+  },
+  "public_depot": {
+    "download": "232841232",
+    "gid": "7561898628698615101",
+    "size": "291401364"
+  },
+  "sources": {
+    "official_news": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=5037200&count=3&maxlength=0",
+    "public_build": "https://api.steamcmd.net/v1/info/5037200",
+    "stale_steamdb": "https://steamdb.info/app/5037200/depots/"
+  },
+  "recent_official_announcements": [
+    {
+      "title": "1.0.5 Update Log",
+      "date_utc": "2026-12-02T09:09:45+09:00",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567566355"
+    },
+    {
+      "title": "1.0.4.3",
+      "date_utc": "2026-11-26T11:31:06+09:00",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852983692"
+    },
+    {
+      "title": "1.0.4.2 Hotfix",
+      "date_utc": "2026-11-26T00:18:02+09:00",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852981604"
+    }
+  ],
+  "hashes": {
+    "exe": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
+    "previous_original_pck": "ac8890236e4032deec40e0995a7b2e8a0e9a5c3e76f4781f0b164525f677d34e",
+    "current_pck": "e27c69c8e8aa23bb16c4d36e00f3d1626aef91b8bf1f01e72f27b027788e0700"
+  },
+  "receipt": {
+    "original_sha256": "ac8890236e4032deec40e0995a7b2e8a0e9a5c3e76f4781f0b164525f677d34e",
+    "exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
+    "patched_sha256": "245b45ac4aa7785ab0dacbd1da240a4d10be96aab624b21a40599b76e205d9f5"
+  },
+  "payloads_and_source_snapshot_valid": true,
+  "resources": {
+    "old_count": 14120,
+    "new_count": 14120,
+    "changed": [
+      "game/core/game_config.gdc",
+      "game/net/host_pick.gdc",
+      "game/net/quick_play.gdc"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "patch_resource_checks": [
+    {
+      "path": "game/character/accessory_catalog.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/character/locker.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/character/locker_split.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/character/look_missing.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/character/player_card.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/character/studio/locker_studio.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/core/achievement_catalog.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/core/career.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/core/game_config.gdc",
+      "mode": "bsdiff",
+      "source_changed": true,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/core/gifts.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/core/input_binds.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/core/profile_store.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/gifts/gift_opening.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/guide/guide_tokens.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/main/main.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/net/net.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/net/ranked.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/replay/replay_viewer.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/shop/shop.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/titles/title_catalog.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/awards_page.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/boot/gpu_notice.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/career_page.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/cfg_panel.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/chat_panel.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/feedback_panel.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/gifts_page.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/how_to_text.json",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/hud.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/lobby/lobby_panel.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/lobby/rules_strip.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/menu.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/pause_menu.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/player_list_overlay.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/player_menu.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/rank_change.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/rank_up.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/reconnect_card.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/report_popup.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/settings_panel.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/title_editor.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/tutorial_overlay.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "game/ui/votekick_ui.gdc",
+      "mode": "bsdiff",
+      "source_changed": false,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "jvja/JVVolleyballJP-ExtraBold.ttf",
+      "mode": "add",
+      "source_changed": null,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "jvja/JVVolleyballJP-SemiBold.ttf",
+      "mode": "add",
+      "source_changed": null,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "jvja/bootstrap.gd",
+      "mode": "add",
+      "source_changed": null,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "jvja/menu_layout.gd",
+      "mode": "add",
+      "source_changed": null,
+      "missing": false,
+      "add_conflict": false
+    },
+    {
+      "path": "jvja/messages.json",
+      "mode": "add",
+      "source_changed": null,
+      "missing": false,
+      "add_conflict": false
+    }
+  ],
+  "game_files_modified": false,
+  "runtime_test": "Not launched; read-only pack comparison.",
+  "investigation": {
+    "decompiled_changed_scripts": {
+      "old": 3,
+      "new": 3,
+      "all_successful": true
+    },
+    "game_config_locale_anchor_count": 1,
+    "changed_patch_source_count": 1,
+    "patch_update_required": true,
+    "recommended_changes": [
+      "Refresh recovered game_config.gd from build 27080244, preserving QUICK_PICK_REV and quick_prefer_short migration.",
+      "Refresh installed-build metadata and regenerate patch deltas/source snapshot for PCK e27c69c8e8aa23bb16c4d36e00f3d1626aef91b8bf1f01e72f27b027788e0700.",
+      "Publish a signed translation update targeting the new EXE/PCK hash pair after validation."
+    ],
+    "translation_injection_code_change": "No change indicated: existing game_config locale anchor occurs exactly once. New source and payload still required.",
+    "catalog_change": "No new player-facing UI text found in the three decompiled diffs; new network reason strings are diagnostic.",
+    "validation_needed": [
+      "New original-to-patched payload roundtrip and source hashes.",
+      "Install/reapply/restore on disposable copies with prior backup and receipt.",
+      "Startup/settings smoke and matching behavior, preserving official networking fixes."
+    ],
+    "current_status": "Steam replaced patched PCK; existing updater correctly skips unsupported build.",
+    "not_performed": [
+      "Patch source/payload changes",
+      "Game launch",
+      "Game install/restore",
+      "Publication"
+    ]
+  },
+  "public_updated_jst": "2026-12-02T15:18:49.0000000+09:00"
+}
