@@ -47,7 +47,8 @@ def show_app():
                     font=('Yu Gothic UI', 10), fill=MUTED)
     detected_game = find_game_directory()
     path = tk.StringVar(value=str(detected_game) if detected_game else '')
-    auto_update = tk.BooleanVar(value=bool(detected_game and state_for(detected_game).get('enabled')))
+    auto_update = tk.BooleanVar(value=state_for(detected_game).get('enabled', True)
+                               if detected_game else True)
     auto_check = tk.Checkbutton(panel, text='ゲーム起動時に日本語化を自動更新する', variable=auto_update,
                                 bg=CREAM, fg=INK, activebackground=CREAM,
                                 font=('Yu Gothic UI', 11), anchor='w')
