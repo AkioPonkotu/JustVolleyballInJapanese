@@ -1263,13 +1263,6 @@
       "status": "draft",
       "note": ""
     },
-    "howto.540464b79f6307f0": {
-      "context": "/categories/9/groups/1/sections/0/body/0",
-      "source": "during online matches, you can use text chat to communicate. however, this game is quite frantic, so you can also use quick chats on {kb:callout_1} {kb:callout_2} {kb:callout_3} {kb:callout_4} {kb:callout_5} {kb:callout_6} {kb:callout_7} on the keyboard, or {pad:callout_1} {pad:callout_2} {pad:callout_3} {pad:callout_4} on a controller to communicate your needs or express yourself. you can change them, give each one a second key, or take them off in your profile's controls.",
-      "ja": "オンライン対戦では、テキストチャットでやり取りできます。ただし試合は忙しいので、キーボードの {kb:callout_1} {kb:callout_2} {kb:callout_3} {kb:callout_4} {kb:callout_5} {kb:callout_6} {kb:callout_7}、コントローラーの {pad:callout_1} {pad:callout_2} {pad:callout_3} {pad:callout_4} でクイックチャットを使い、要求や気持ちを伝えることもできます。プロフィールの操作設定で、内容の変更、2つ目のキーの追加、割り当ての解除ができます。",
-      "status": "draft",
-      "note": ""
-    },
     "howto.217bd56ec3db2acf": {
       "context": "/categories/9/groups/1/sections/0/body/1",
       "source": "remember, you have to be nice during online play, or bad things might happen.",
@@ -1423,6 +1416,13 @@
       "ja": "上達に行き詰まっていた方も、ここまでの内容を知ればプレイの幅が広がるはずです。フリー練習に入り、覚えたことを試してみましょう！",
       "status": "draft",
       "note": ""
+    },
+    "howto.0b776ee213fd59de": {
+      "context": "/categories/9/groups/1/sections/0/body/0",
+      "source": "during online matches, you can use text chat to communicate. however, this game is quite frantic, so you can also use quick chats on {kb:callout_1} {kb:callout_2} {kb:callout_3} {kb:callout_4} {kb:callout_5} {kb:callout_6} {kb:callout_7} {kb:callout_9} {kb:callout_10} on the keyboard, or {pad:callout_1} {pad:callout_2} {pad:callout_3} {pad:callout_4} on a controller to communicate your needs or express yourself. you can change them, give each one a second key, or take them off in your profile's controls.",
+      "ja": "オンライン対戦では、テキストチャットでやり取りできます。ただし試合は忙しいので、キーボードの {kb:callout_1} {kb:callout_2} {kb:callout_3} {kb:callout_4} {kb:callout_5} {kb:callout_6} {kb:callout_7} {kb:callout_9} {kb:callout_10}、コントローラーの {pad:callout_1} {pad:callout_2} {pad:callout_3} {pad:callout_4} でクイックチャットを使い、要求や気持ちを伝えることもできます。プロフィールの操作設定で、内容の変更、2つ目のキーの追加、割り当ての解除ができます。",
+      "status": "draft",
+      "note": "1.0.5: 新クイックチャットのキー表示を追加"
     }
   }
 }

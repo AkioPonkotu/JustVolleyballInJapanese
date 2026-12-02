@@ -11,11 +11,11 @@ static func attach(target: Node) -> void:
 	helper.configure()
 
 func configure() -> void:
-	menu._top_bar.add_theme_constant_override("separation", 8)
+	menu._top_bar.add_theme_constant_override("separation", 6)
 	menu._bottom_bar.add_theme_constant_override("separation", 6)
 	for child in menu._top_bar.get_children():
 		if child is Button and not child.text.is_empty():
-			_padding(child, 8)
+			_padding(child, 6)
 	menu._party_strip.add_theme_constant_override("separation", 4)
 	var dock: PanelContainer = menu._party_strip.get_parent()
 	dock.custom_minimum_size.x = 340

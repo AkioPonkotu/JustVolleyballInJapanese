@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "box_name": true,
+    "guide_keys": true,
+    "history_badge_format": true,
+    "history_page": true,
+    "history_time": true,
+    "locale": true,
+    "odds_format": true,
+    "open_all_format": true,
+    "open_button_translation": true,
+    "open_retains_gameplay": true,
+    "quick_chat": true,
+    "reward_format": true,
+    "winter_accessory": true,
+    "winter_effect": true,
+    "winter_title": true
+  },
+  "passed": true,
+  "source_pck_sha256": "85d9ce3beb040f5f2155a27ac40f513aa7f56acd4ac9fb532436023a4186bc99",
+  "exit_code": 0,
+  "runtime_errors": 0
+}

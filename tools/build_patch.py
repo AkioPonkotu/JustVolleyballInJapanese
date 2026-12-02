@@ -115,6 +115,21 @@ def main():
             if patched.count(anchor) != 1:
                 raise ValueError('Title catalog insertion point changed')
             patched = patched.replace(anchor, '\t\titem.text = String(TranslationServer.translate(item.text, &"titles"))\n' + anchor)
+            anchor = '\t\t_effects.append(fx)'
+            if patched.count(anchor) != 1:
+                raise ValueError('Title effect insertion point changed')
+            patched = patched.replace(anchor, '\t\tfx.label = String(TranslationServer.translate(fx.label))\n' + anchor)
+        if rel == 'game/character/accessory_catalog.gd':
+            anchor = '\t\t\t\tfound.append(item)'
+            if patched.count(anchor) != 1:
+                raise ValueError('Accessory catalog insertion point changed')
+            patched = patched.replace(anchor, '\t\t\t\titem.display_name = String(TranslationServer.translate(item.display_name))\n' + anchor)
+        if rel == 'game/core/gifts.gd':
+            # Translate presentation arguments without altering box IDs or lookup keys.
+            anchor = '[box_color(box), "" if sh == "box" else sh + " "]'
+            if patched.count(anchor) != 1:
+                raise ValueError('Gift box name expression changed')
+            patched = patched.replace(anchor, '[TranslationServer.translate(box_color(box)), "" if sh == "box" else String(TranslationServer.translate(sh)) + " "]')
         if patched != text:
             target = staging / rel
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -160,7 +175,7 @@ def main():
         'jvja/JVVolleyballJP-SemiBold.ttf': (ROOT / 'assets/fonts/JVVolleyballJP-SemiBold.ttf').read_bytes(),
         'jvja/JVVolleyballJP-ExtraBold.ttf': (ROOT / 'assets/fonts/JVVolleyballJP-ExtraBold.ttf').read_bytes(),
     }
-    manifest = {'schema_version': 1, 'locale': 'ja', 'game_build_id': '26937150',
+    manifest = {'schema_version': 1, 'locale': 'ja', 'game_build_id': baseline['game_build_id'],
                 'original_pck_sha256': sha256(original), 'original_exe_sha256': sha256(exe),
                 'key_offset': 81005808, 'catalog_entries': len(entries), 'unique_messages': sum(len(group) for group in runtime_messages.values()),
                 'message_context_counts': {context or 'default': len(group) for context, group in runtime_messages.items()},

@@ -1,0 +1,48 @@
+extends Control
+
+# Runs against the release pack with an isolated user directory and fake profile.
+var checks: Dictionary = {}
+
+func _ready() -> void:
+	Gifts.saving = false
+	Gifts.seed_override = 105
+	var p := SavedProfile.new()
+	p.name = "日本語化テスト"
+	ProfileStore.profiles.assign([p])
+	ProfileStore.active_index = 0
+	Gifts.add(p, 2)
+	checks["locale"] = TranslationServer.get_locale() == "ja"
+	checks["winter_title"] = load("res://game/titles/title_catalog.gd").by_id("jolly").text == "陽気"
+	checks["winter_effect"] = load("res://game/titles/title_catalog.gd").effect("snowfall").label == "降雪"
+	checks["winter_accessory"] = AccessoryCatalog.by_id("santahat").display_name == "サンタ帽子"
+	checks["box_name"] = Gifts.box_name("red_tall") == "赤 縦長 ギフト"
+	checks["reward_format"] = Gifts.entry_name({"k": "chips", "n": 250}) == "250チップ"
+	checks["odds_format"] = Gifts._row_words({"k": "title", "price": 150}) == "150チップの称号"
+	checks["history_time"] = GiftsPage._ago(int(Time.get_unix_time_from_system()) - 120) == "2分前"
+	var guide = JSON.parse_string(FileAccess.get_file_as_string("res://game/ui/how_to_text.json"))
+	var body: String = guide.categories[9].groups[1].sections[0].body[0]
+	checks["guide_keys"] = body.contains("{kb:callout_9}") and body.contains("{kb:callout_10}") and body.contains("オンライン")
+	checks["quick_chat"] = TranslationServer.translate("Bring it!") == "来い！" and TranslationServer.translate("Get back!") == "下がって！"
+	var page := GiftsPage.new()
+	page.position = Vector2(80, 80)
+	page.size = Vector2(1100, 650)
+	add_child(page)
+	for i in range(12):
+		await get_tree().process_frame
+	checks["open_all_format"] = page.find_child("OpenAll", true, false).text == "すべて開封（2個）"
+	checks["open_button_translation"] = page.tr(page.find_child("OpenGift", true, false).text) == "開封！"
+	var reward := Gifts.open(p, false)
+	checks["open_retains_gameplay"] = not reward.is_empty() and Gifts.have(p) == 1 and Gifts.opened(p) == 1
+	page.refresh()
+	for i in range(12):
+		await get_tree().process_frame
+	checks["history_badge_format"] = page.find_child("Tab_history", true, false).text == "履歴（新着1件）"
+	page.cycle_tab(1)
+	for i in range(12):
+		await get_tree().process_frame
+	checks["history_page"] = page.get_combined_minimum_size().x <= size.x
+	var okay := true
+	for key in checks:
+		okay = okay and bool(checks[key])
+	print("UPDATE_RUNTIME_JSON ", JSON.stringify({"passed": okay, "checks": checks}))
+	get_tree().quit(0 if okay else 1)

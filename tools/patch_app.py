@@ -1,5 +1,6 @@
 """Double-clickable Windows patch application; command-line flags remain available."""
 from pathlib import Path
+import json
 import os
 import queue
 import sys
@@ -65,7 +66,8 @@ def show_app():
                     troughcolor='#e5e1d7', borderwidth=0, lightcolor=BLUE, darkcolor=BLUE)
     progress = ttk.Progressbar(panel, mode='indeterminate', style='Patch.Horizontal.TProgressbar')
     art.create_line(44, 658, 956, 658, fill='#d9d5cb')
-    art.create_text(44, 683, text='Windows / Steam Build 26937150 専用', anchor='w',
+    build_id = json.loads((package_directory() / 'manifest.json').read_text(encoding='utf-8'))['game_build_id']
+    art.create_text(44, 683, text=f'Windows / Steam Build {build_id} 専用', anchor='w',
                     font=('Yu Gothic UI', 9), fill=MUTED)
     art.create_text(955, 683, text='非公式ファンメイド  ·  オフライン用', anchor='e',
                     font=('Yu Gothic UI', 9), fill=MUTED)

@@ -1,0 +1,991 @@
+{
+  "schema_version": 1,
+  "locale": "ja",
+  "domain": "winter",
+  "entries": {
+    "winter.21fab105bef9f183": {
+      "source": "gifts",
+      "ja": "ギフト",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.259aa8ef98a8b91d": {
+      "source": "history",
+      "ja": "履歴",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.011d5b044678a425": {
+      "source": "history (%d new)",
+      "ja": "履歴（新着%d件）",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.4a75c3036206455d": {
+      "source": "open!",
+      "ja": "開封！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0c739002c5b103c8": {
+      "source": "no gifts yet",
+      "ja": "ギフトはまだありません",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.6003aa468d2a9ac6": {
+      "source": "open all (%d)",
+      "ja": "すべて開封（%d個）",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.9c91eab3e8f24af4": {
+      "source": "to open",
+      "ja": "未開封",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.4844fdfbc864ac10": {
+      "source": "earned",
+      "ja": "獲得済み",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.41a2b84e93a51959": {
+      "source": "play a match to earn a gift!",
+      "ja": "試合に参加してギフトを獲得！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.e0f4f767ac88a930": {
+      "source": "today",
+      "ja": "今日",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8a48d07458b66e0f": {
+      "source": "  all %d earned, more tomorrow!",
+      "ja": "  本日分%d個を獲得！ また明日！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8a9c386b70bc73c1": {
+      "source": "waiting on other profiles: %s. switch to that profile to open them.",
+      "ja": "別のプロフィールに未開封のギフトがあります：%s。切り替えて開封してください。",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.fbcd9bdf04fc65f9": {
+      "source": "gift contents",
+      "ja": "ギフトの内容",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.538d9daf5ab656b5": {
+      "source": "no gifts opened yet",
+      "ja": "開封履歴はまだありません",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.9b737c9e91c17070": {
+      "source": " (already owned everything it could be)",
+      "ja": "（対象アイテムはすべて所持済み）",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.7ddb44d8a533a753": {
+      "source": "just now",
+      "ja": "たった今",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.6606dd97748dd477": {
+      "source": "to open!",
+      "ja": "で開封！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a829ded4ed58fdc8": {
+      "source": "click to open!",
+      "ja": "クリックして開封！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8d087adda9694556": {
+      "source": "open another (%d)",
+      "ja": "続けて開封（残り%d個）",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.1e6c52f2f961ea48": {
+      "source": "chips (you already own everything it could have been)",
+      "ja": "チップ（対象アイテムはすべて所持済み）",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.fd945e786c573cd2": {
+      "source": "%d gifts opened!",
+      "ja": "ギフトを%d個開封！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.92a5dc04bd6f9fb8": {
+      "source": "common",
+      "ja": "コモン",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.50270c12c086cb36": {
+      "source": "rare",
+      "ja": "レア",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.49a70bd1e731c8cd": {
+      "source": "epic",
+      "ja": "エピック",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.f61e4e48a0a3ce63": {
+      "source": "legendary",
+      "ja": "レジェンダリー",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.3cc762531180aa55": {
+      "source": "title effect",
+      "ja": "称号エフェクト",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.1a460acdb952873b": {
+      "source": "accessory",
+      "ja": "アクセサリー",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b4bef301a82fb8ce": {
+      "source": "%s chips",
+      "ja": "%sチップ",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.d7aef29d792515f3": {
+      "source": "%d-chip title",
+      "ja": "%dチップの称号",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.4ef14bbc8ef5928a": {
+      "source": "effect (%d+ chips)",
+      "ja": "エフェクト（%dチップ超）",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.9c02ee6ea6312035": {
+      "source": "effect (up to %d)",
+      "ja": "エフェクト（%dチップ以下）",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a345d26372915cf4": {
+      "source": "%s %sgift",
+      "ja": "%s %sギフト",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.1d4764b1ff0883e4": {
+      "source": "open 5 gifts",
+      "ja": "ギフトを5個開封する",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b516c6a7a5397ba0": {
+      "source": "play a match in the snow",
+      "ja": "雪のコートで試合をする",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.af23523275af7cdb": {
+      "source": "bring it!",
+      "ja": "来い！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.73b88ccdd596f6bf": {
+      "source": "get back!",
+      "ja": "下がって！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8c518bac07cfc29c": {
+      "source": "Bring it!",
+      "ja": "来い！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.db339b6610227139": {
+      "source": "Get back!",
+      "ja": "下がって！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.15ad7cf068bcbd38": {
+      "source": "which legs",
+      "ja": "変更する脚",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.3899601454fcc5c2": {
+      "source": "right sock",
+      "ja": "右の靴下",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.d0ebfe4e2ef8ad29": {
+      "source": "left sock",
+      "ja": "左の靴下",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.9eadbaebcaace51d": {
+      "source": "only when you queue alone",
+      "ja": "1人で参加するときのみ",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0794fca0463584d5": {
+      "source": "avoid parties",
+      "ja": "パーティーを避ける",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.81de2745ac386b45": {
+      "source": "ranked is one player per screen, no local co-op",
+      "ja": "ランク戦は1画面につき1人です。ローカル協力プレイはできません",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b19673aca7baf8df": {
+      "source": "ranked is one player per screen: someone in your party has a guest",
+      "ja": "ランク戦は1画面につき1人です。パーティー内にゲスト参加者がいます",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.6c8c923dc59c7aa3": {
+      "source": "climb ranks and play competitively",
+      "ja": "ランクを上げて腕を競おう",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.22c5bceb4a0fa2cb": {
+      "source": "searching for ranked",
+      "ja": "ランク戦を検索中",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.12ee14e205100a7a": {
+      "source": "ranked unlocks at level %d (you are level %d)",
+      "ja": "ランク戦はレベル%dで解放（現在レベル%d）",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0fb2d79cbd276dd1": {
+      "source": "%s RP, now %s",
+      "ja": "%s RP、現在%s",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a746222f09d85605": {
+      "source": "snow",
+      "ja": "雪",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.1ebc91538c5e2d00": {
+      "source": "crow gym",
+      "ja": "カラス体育館",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.582e42a088c5ba76": {
+      "source": "black sparks",
+      "ja": "黒い火花",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b1fa055a8a6f2aa6": {
+      "source": "bouncy",
+      "ja": "バウンド",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b45058f5a6d1f9c1": {
+      "source": "camo",
+      "ja": "迷彩",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.d18cfcd69ebecfb2": {
+      "source": "checkers",
+      "ja": "市松模様",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.9390ef32addf32bf": {
+      "source": "chrome",
+      "ja": "クローム",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.5d7f126fc8dae3e3": {
+      "source": "confetti",
+      "ja": "紙吹雪",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0dcfafab5f8035e7": {
+      "source": "crown",
+      "ja": "王冠",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.53422065450f7549": {
+      "source": "curse",
+      "ja": "呪い",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.83135a59ac30e663": {
+      "source": "cutesy",
+      "ja": "キュート",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.44b3c5003d93c5f1": {
+      "source": "electric",
+      "ja": "電撃",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.64aac4add68ad7c3": {
+      "source": "glitch",
+      "ja": "グリッチ",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.3a1ba1467258129f": {
+      "source": "hologram",
+      "ja": "ホログラム",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.5ed45566f29d2f05": {
+      "source": "lava",
+      "ja": "溶岩",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.9dd4592981dca331": {
+      "source": "mistletoe",
+      "ja": "ヤドリギ",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.e318653d294617cd": {
+      "source": "8bit",
+      "ja": "8ビット",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.d9b56b520cff8c33": {
+      "source": "polka dots",
+      "ja": "水玉",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8fced00b6ce28145": {
+      "source": "rainbow",
+      "ja": "虹",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.28f1f033fe22dbd2": {
+      "source": "snowfall",
+      "ja": "降雪",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.15fa97b5a4885427": {
+      "source": "clouds",
+      "ja": "雲",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.6c6278625b8651f9": {
+      "source": "grass court",
+      "ja": "芝コート",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.88eef2a1a04b583c": {
+      "source": "outer space",
+      "ja": "宇宙空間",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.4084edf684d7aeb2": {
+      "source": "practice gym",
+      "ja": "練習体育館",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.3f49dbbfe051cb20": {
+      "source": "space",
+      "ja": "宇宙",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.ab6296e2fcab3804": {
+      "source": "typewriter",
+      "ja": "タイプライター",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.e03468cf9c3b8d3f": {
+      "source": "volleyballs",
+      "ja": "バレーボール",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0f4168490e38b844": {
+      "source": "water",
+      "ja": "水",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.3534411a803e9774": {
+      "source": "wiggle",
+      "ja": "ゆらゆら",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0210c8fca6026be6": {
+      "source": "christmas lights",
+      "ja": "クリスマスイルミネーション",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.58cc98d152156a28": {
+      "source": "achromatic",
+      "ja": "無彩色",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a701cbc3ccc32e4a": {
+      "source": "antennae",
+      "ja": "触角",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.2c7a6f739431e972": {
+      "source": "antlers",
+      "ja": "トナカイの角",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.35d29cffa73d6ab4": {
+      "source": "aubade",
+      "ja": "朝の歌",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.c3aa52ed7515a3b9": {
+      "source": "bandana",
+      "ja": "バンダナ",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.3b6e7f348f4e23fa": {
+      "source": "beanie",
+      "ja": "ニット帽",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.6ca53e1b90fd4810": {
+      "source": "bear hat",
+      "ja": "クマ帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8c4ebd16a8f6da8c": {
+      "source": "biker hat",
+      "ja": "バイカー帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.78a6a4007084ea7f": {
+      "source": "bluebell hat",
+      "ja": "ブルーベル帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.c177affdff64002e": {
+      "source": "bow",
+      "ja": "リボン",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.608565bcf490902e": {
+      "source": "candle hat",
+      "ja": "ろうそく帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.11765c828652112a": {
+      "source": "candy cane",
+      "ja": "キャンディケイン",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0ed2fa2539de5469": {
+      "source": "cape",
+      "ja": "マント",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a38aa0502a5d5b51": {
+      "source": "captain hat",
+      "ja": "船長帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.01fee9fe83f7644b": {
+      "source": "detective hat",
+      "ja": "探偵帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b96190b3ee7456a4": {
+      "source": "earmuffs",
+      "ja": "耳当て",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.23c1ea6fce5f9c0a": {
+      "source": "hatching egg",
+      "ja": "孵化する卵",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.90cb4da614ebfb26": {
+      "source": "explorer hat",
+      "ja": "探検家帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.4a99897daf902c9d": {
+      "source": "eyepatch",
+      "ja": "眼帯",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.44f86611d4de6daf": {
+      "source": "fedora",
+      "ja": "中折れ帽",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.c419e04b604bafc1": {
+      "source": "gift box",
+      "ja": "ギフトボックス",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a4e63bcacf6c172a": {
+      "source": "halo",
+      "ja": "天使の輪",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8fc48fe255209d0b": {
+      "source": "hard hat",
+      "ja": "ヘルメット",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.6f564e79a55a10e7": {
+      "source": "headband",
+      "ja": "ヘッドバンド",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.86d6e84ef9a21b74": {
+      "source": "headphones",
+      "ja": "ヘッドホン",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.58c70ca908148ef7": {
+      "source": "horns",
+      "ja": "角",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.ce1d801d152db837": {
+      "source": "knight",
+      "ja": "騎士",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.08cb9b1389538f2b": {
+      "source": "leaf hat",
+      "ja": "葉っぱ帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.5fb733df267dfac3": {
+      "source": "meadow cap",
+      "ja": "草原の帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a8330ee0208617b5": {
+      "source": "pilgrim hat",
+      "ja": "ピルグリム帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8f72fb0435957a2c": {
+      "source": "pine cone hat",
+      "ja": "松ぼっくり帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b8d7145da72d4188": {
+      "source": "punk beanie",
+      "ja": "パンクなニット帽",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.e74871b5b831a710": {
+      "source": "rainbow witch hat",
+      "ja": "虹色の魔女帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.fb3debd71cbcc59e": {
+      "source": "reindeer nose",
+      "ja": "トナカイの鼻",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.cf944248938a8394": {
+      "source": "santa hat",
+      "ja": "サンタ帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b4a8d31d8a110812": {
+      "source": "scarf",
+      "ja": "マフラー",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.f2dfcbdbe357b8d8": {
+      "source": "sheriff hat",
+      "ja": "保安官帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.4ac134964872c4b0": {
+      "source": "snowman",
+      "ja": "雪だるま",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.7957bdf8ea97bea3": {
+      "source": "sprout",
+      "ja": "新芽",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.5c542cb574752cc0": {
+      "source": "squire hat",
+      "ja": "従者帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8f398886c326b5f8": {
+      "source": "sunflower",
+      "ja": "ひまわり",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.f4e5b7cdbaf1a49e": {
+      "source": "tassel cap",
+      "ja": "タッセル帽子",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.57c63d512fec5524": {
+      "source": "visor",
+      "ja": "サンバイザー",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.44ff30f3c7242b3c": {
+      "source": "wings",
+      "ja": "翼",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.26f8567f25691822": {
+      "source": "box",
+      "ja": "箱",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.c018019b6a8b01ab": {
+      "source": "bag",
+      "ja": "袋",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.241daf2e753a6a2f": {
+      "source": "tall",
+      "ja": "縦長",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0abaa40b10436a8f": {
+      "source": "wide",
+      "ja": "横長",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.fc66f021c67d064c": {
+      "source": "long",
+      "ja": "横長",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.4f3c4172a4fe308c": {
+      "source": "cube",
+      "ja": "キューブ",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.4cb0b250c6250d52": {
+      "source": "ice",
+      "ja": "アイス",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.2655399acf997bc2": {
+      "source": "teal",
+      "ja": "青緑",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.e5babede4f999e7f": {
+      "source": "argentina flag",
+      "ja": "アルゼンチン国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.1ff9422e07136e97": {
+      "source": "australia flag",
+      "ja": "オーストラリア国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a23ad415c3da4452": {
+      "source": "brazil flag",
+      "ja": "ブラジル国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.ca5354850a3187d8": {
+      "source": "canada flag",
+      "ja": "カナダ国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.1ff668ecdd5e54b8": {
+      "source": "china flag",
+      "ja": "中国国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.68947c01e9f19bda": {
+      "source": "germany flag",
+      "ja": "ドイツ国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.004a98e2f0582526": {
+      "source": "spain flag",
+      "ja": "スペイン国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.51bf4009c73d6f5e": {
+      "source": "france flag",
+      "ja": "フランス国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a1636a3fdab10957": {
+      "source": "uk flag",
+      "ja": "イギリス国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.d23ecbdecab2cd18": {
+      "source": "hungary flag",
+      "ja": "ハンガリー国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.64800a32397d7fc7": {
+      "source": "italy flag",
+      "ja": "イタリア国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.60077399098fc9d5": {
+      "source": "japan flag",
+      "ja": "日本国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.1087b62baa580401": {
+      "source": "mexico flag",
+      "ja": "メキシコ国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.fbc3ac3535d757d4": {
+      "source": "netherlands flag",
+      "ja": "オランダ国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a317b53424e585c4": {
+      "source": "philippines flag",
+      "ja": "フィリピン国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.0a6f6714f3c05241": {
+      "source": "poland flag",
+      "ja": "ポーランド国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.bfa284c659bbe6f2": {
+      "source": "portugal flag",
+      "ja": "ポルトガル国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.ec3133d6120fe20a": {
+      "source": "serbia flag",
+      "ja": "セルビア国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.ffb751fd0f8b3e1c": {
+      "source": "russia flag",
+      "ja": "ロシア国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.927dbde3da4b664d": {
+      "source": "turkey flag",
+      "ja": "トルコ国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.6ab100997fb6109a": {
+      "source": "ukraine flag",
+      "ja": "ウクライナ国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.423910f993062099": {
+      "source": "usa flag",
+      "ja": "アメリカ国旗",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.93f8e46ac5eccc9d": {
+      "source": "[b]just volleyball online agreement[/b]\n\nby playing online in just volleyball, you agree to the terms below, and confirm that you are at least 13 years of age, in accordance with the steam subscriber agreement. please read everything in detail, then choose whether or not you accept. if you disagree with these terms and are unable to play the game as a result, please contact steam support.\n\n[b]1. respect your fellow player[/b]\nno harassment, hate speech, or personal attacks of any kind, including those based on gender, sexual orientation, disability, appearance, ethnicity, or beliefs. sexually explicit, graphic, or otherwise inappropriate content is also not permitted. treat others with courtesy. use appropriate language, and respect people's boundaries and opinions. do not impersonate temkosoft, our staff, or other players in an attempt to mislead anyone. do not spam, advertise, or attempt to lead anyone off-platform for any reason. this applies everywhere online play reaches, including server and lobby names, the chat system, and anything you personalize, such as created characters and usernames. avatars made to offend, harass, or disrupt other players are a breach of these terms too.\n\n[b]2. fair play for all[/b]\ncheating, exploiting bugs, or doing anything to gain an unfair advantage or ruin the experience for others is strictly prohibited. this includes third-party tools, modifications, or scripts that interfere with normal play. play by the rules so everyone can have fun.\n\n[b]3. game modifications[/b]\nto avoid unexpected interference with online play, modifying the game is strictly prohibited while playing online. this keeps everyone on equal terms so the experience stays fair for all.\n\n[b]4. online connectivity[/b]\nthe quality and stability of online play depend on your internet connection and on the host staying online. sessions may end unexpectedly, freeze, or crash, and uninterrupted service is not guaranteed. a strong, stable connection is recommended, especially when hosting a server.\n\n[b]5. personal data[/b]\nduring online play, basic information such as your steam name, lobby activity, and in-game actions may be visible to other players and used to run multiplayer features and enforce these rules. chat logs are stored and recorded, and may be used to review reports and enforce any suitable punishment for behaviour that breaks these terms. if you have linked your discord account, the same applies to the information it shares.\n\n[b]6. change is good[/b]\nthese terms may be updated or changed at any time. when that happens, a notice will be issued and you will be asked to review this agreement again. continuing to play online after an update means you accept the updated terms.\n\n[b]7. enforcement & acceptance[/b]\nif you are found to be acting against this agreement, whether determined by temkosoft or by a party approved by temkosoft, you may face restrictions on online play. these restrictions may be temporary or permanent depending on the nature and severity of the breach. temkosoft, or any party approved by temkosoft, may also restrict or prohibit your access to online play for any reason deemed necessary, even if that reason is not explicitly stated in these terms. by pressing \"i accept these terms\", you confirm that you have read and agree to everything written above, and you acknowledge that you may lose access to online play as a result of your own actions.\n\nthank you for helping keep your fellow players safe. welcome to the just volleyball community!",
+      "ja": "[b]just volleyball オンライン利用規約[/b]\n\njust volleyball をオンラインでプレイすると、以下の規約に同意し、Steam 利用規約に従って13歳以上であることを確認したものとします。内容をよく読み、同意するかどうかを選んでください。同意できずゲームをプレイできない場合は、Steam サポートにお問い合わせください。\n\n[b]1. 他のプレイヤーを尊重する[/b]\n性別、性的指向、障害、容姿、民族、信条などに基づくものを含め、嫌がらせ、ヘイトスピーチ、個人への攻撃を禁止します。露骨な性的表現、残虐な表現、その他不適切な内容も認められません。礼儀正しく適切な言葉を使い、相手の境界線や意見を尊重してください。相手を欺くために temkosoft、スタッフ、他のプレイヤーになりすましてはいけません。スパム、宣伝、理由を問わず外部プラットフォームへ誘導する行為も禁止します。これらはサーバー名やロビー名、チャット、作成したキャラクターやユーザー名など、オンラインプレイに関わるすべてに適用されます。他のプレイヤーを不快にさせたり、嫌がらせをしたり、妨害したりするためのアバターも規約違反です。\n\n[b]2. 誰もが公平に遊べるように[/b]\n不正行為、バグの悪用、不当な優位を得たり他の人の体験を損ねたりする行為は厳禁です。通常のプレイを妨げる外部ツール、改造、スクリプトも含まれます。全員が楽しめるよう、ルールを守ってプレイしてください。\n\n[b]3. ゲームの改造[/b]\nオンラインプレイへの予期せぬ干渉を防ぐため、オンラインでのプレイ中はゲームの改造を厳禁とします。全員が同じ条件で、公平にプレイできるようにするためです。\n\n[b]4. オンライン接続[/b]\nオンラインプレイの品質と安定性は、インターネット接続とホストがオンラインであり続けることに左右されます。セッションが突然終了したり、フリーズやクラッシュが発生したりする場合があり、中断のないサービスは保証されません。特にホストになる場合は、安定した良好な接続を推奨します。\n\n[b]5. 個人データ[/b]\nオンラインプレイ中は、Steam 名、ロビーでの活動、ゲーム内での行動などの基本情報が他のプレイヤーに表示され、マルチプレイ機能の運営と規約の適用に利用される場合があります。チャットログは保存・記録され、通報の確認や規約違反への適切な処罰に利用される場合があります。Discord アカウントを連携している場合は、そこから共有される情報にも同じことが適用されます。\n\n[b]6. 規約の変更[/b]\nこの規約は随時更新・変更されることがあります。その際はお知らせし、あらためて確認を求めます。更新後もオンラインプレイを続けると、更新された規約に同意したものとします。\n\n[b]7. 規約の適用と同意[/b]\ntemkosoft または temkosoft が承認した者により規約違反と判断された場合、オンラインプレイが制限されることがあります。違反の内容や重大性に応じて、一時的または永久の制限となる場合があります。また、temkosoft またはその承認を受けた者は、規約に明記されていない理由でも、必要と判断した理由によりオンラインプレイへのアクセスを制限・禁止する場合があります。「この規約に同意する」を押すと、上記のすべてを読み、同意し、自分の行動によりオンラインプレイを利用できなくなる可能性を理解したことになります。\n\n他のプレイヤーの安全を守るためのご協力に感謝します。just volleyball コミュニティへようこそ！",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.e048c003794150dd": {
+      "source": "[b]welcome to ranked mode![/b]\n\n[b]1. ranked is experimental[/b]\nranked mode is new and is constantly being adjusted! matchmaking, points, ranks, rules, stages, and penalties are subject to keep changing over time so that the mode works properly and matches people together fairly. your rank or points may be corrected or reset as part of that work.\n\n[b]2. ranks and resets[/b]\neach mode (2v2, 4v4) has its own rank, per player profile, and ranks reset every month, on the 1st at 12:00 am eastern time. the ranked queue closes 30 minutes before each reset!\n\n[b]3. play to win, play fair[/b]\ncheating, macros, modified game files, exploiting bugs, throwing matches, trading wins, or boosting another player is not allowed. ranked matches are checked automatically, and cheating in ranked is always a permanent ban from the game, not just from ranked.\n\n[b]4. stay in your match[/b]\nleaving a ranked match counts as a loss, costs extra points, and comes with a penalty before you can queue again.\n\n[b]5. matches that do not count[/b]\na match may be called off or left uncounted, for example when a player never loads in or when the two teams report different results. connection quality depends on the players in the match.\n\n[b]6. report what you see[/b]\nreport toxic behavior, cheating, or exploits from the players menu during a match, or afterwards from the match in your career tab!\n\n[b]7. enforcement[/b]\ntemkosoft & any party approved by temkosoft may remove points, reset a rank, or restrict ranked or online play for breaking this agreement or the online agreement.",
+      "ja": "[b]ランクモードへようこそ！[/b]\n\n[b]1. ランクモードは試験段階です[/b]\nランクモードは新しい機能で、継続的に調整されています。正常に動作し、公平な対戦ができるよう、マッチメイキング、ポイント、ランク、ルール、会場、ペナルティは今後も変更されます。その一環として、ランクやポイントが修正・リセットされる場合があります。\n\n[b]2. ランクとリセット[/b]\nモード（2対2、4対4）ごと、プレイヤープロフィールごとにランクが設定されます。ランクは毎月1日の米国東部時間午前0時にリセットされます。リセットの30分前にランク戦の受付を終了します！\n\n[b]3. 勝利を目指し、公平にプレイする[/b]\n不正行為、マクロ、改変したゲームファイル、バグの悪用、故意の敗北、勝利の談合、他のプレイヤーのランク上げ代行は禁止です。ランク戦は自動的に確認され、ランク戦での不正行為はランク戦だけでなくゲームからの永久追放となります。\n\n[b]4. 試合を最後までプレイする[/b]\nランク戦を途中退出すると敗北となり、追加のポイントを失い、再び参加するまでの待機ペナルティが課されます。\n\n[b]5. 記録されない試合[/b]\nプレイヤーがロードを終えられない場合や、両チームの報告結果が異なる場合などは、試合が中止されたり記録されなかったりすることがあります。接続品質は試合に参加するプレイヤーに左右されます。\n\n[b]6. 問題を見つけたら通報する[/b]\n迷惑行為、不正行為、バグの悪用は、試合中のプレイヤーメニュー、または試合後に戦績タブの該当試合から通報してください！\n\n[b]7. 規約の適用[/b]\ntemkosoft および temkosoft が承認した者は、この規約またはオンライン利用規約への違反に対し、ポイントの削除、ランクのリセット、ランク戦またはオンラインプレイの制限を行う場合があります。",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.b1f51a511f1da0cd": {
+      "source": "red",
+      "ja": "赤",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.ba4788b226aa8dc2": {
+      "source": "green",
+      "ja": "緑",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.16477688c0e00699": {
+      "source": "blue",
+      "ja": "青",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.c685a2c9bab235cc": {
+      "source": "yellow",
+      "ja": "黄",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.a67a41c8bc79d5da": {
+      "source": "pink",
+      "ja": "ピンク",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.8e0a1b0ada421728": {
+      "source": "purple",
+      "ja": "紫",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.018fa96a44715c90": {
+      "source": "white",
+      "ja": "白",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.1b4c9133da73a711": {
+      "source": "orange",
+      "ja": "オレンジ",
+      "status": "draft",
+      "note": ""
+    },
+    "winter.176473d7313395b6": {
+      "source": "night",
+      "ja": "夜",
+      "status": "draft",
+      "note": ""
+    }
+  }
+}

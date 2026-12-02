@@ -20,6 +20,9 @@ def main():
     manifest = json.loads((ROOT / 'packaging/patch-data/manifest.json').read_text(encoding='utf-8'))
     messages, entries = load_catalogs()
     installed_before = sha256((game / 'volleyball.pck').read_bytes())
+    previous_backup = game / 'volleyball.pck.ja-backup'
+    previous_receipt = game / 'volleyball-ja-receipt.json'
+    steam_update_checked = False
     original_path = game / 'volleyball.pck'
     if installed_before != manifest['original_pck_sha256']:
         original_path = game / 'volleyball.pck.ja-backup'
@@ -66,6 +69,21 @@ def main():
         assert not (scratch / 'volleyball.pck.ja-backup').exists()
         assert (scratch / 'volleyball.pck').read_bytes() == original
         (scratch / 'volleyball.exe').write_bytes(exe)
+        if previous_backup.exists() and previous_receipt.exists():
+            previous = previous_backup.read_bytes()
+            previous_state = previous_receipt.read_bytes()
+            state = json.loads(previous_state)
+            if sha256(previous) != manifest['original_pck_sha256'] and sha256(previous) == state['original_sha256']:
+                (scratch / 'volleyball.pck.ja-backup').write_bytes(previous)
+                (scratch / 'volleyball-ja-receipt.json').write_bytes(previous_state)
+                run('--install')
+                suffix = '.previous-' + sha256(previous)[:12]
+                assert (scratch / ('volleyball.pck.ja-backup' + suffix)).read_bytes() == previous
+                assert (scratch / ('volleyball-ja-receipt.json' + suffix)).read_bytes() == previous_state
+                assert (scratch / 'volleyball.pck.ja-backup').read_bytes() == original
+                run('--restore')
+                assert (scratch / 'volleyball.pck').read_bytes() == original
+                steam_update_checked = True
         run('--install')
         assert sha256((scratch / 'volleyball.pck.ja-backup').read_bytes()) == sha256(original)
         data = (scratch / 'volleyball.pck').read_bytes()
@@ -106,7 +124,7 @@ def main():
         assert not (scratch / 'volleyball-ja-receipt.json').exists()
     assert sha256((game / 'volleyball.pck').read_bytes()) == installed_before
     report = {
-        'build_id': '26937150', 'catalog_entries': len(entries), 'runtime_messages': manifest['unique_messages'],
+        'build_id': manifest['game_build_id'], 'catalog_entries': len(entries), 'runtime_messages': manifest['unique_messages'],
         'message_context_counts': manifest['message_context_counts'],
         'guide_display_fields': 203, 'required_japanese_codepoints': len(needed), 'missing_font_codepoints': missing,
         'install_restore_roundtrip': 'passed; original PCK restored byte for byte in disposable directory',
@@ -115,6 +133,7 @@ def main():
         'japanese_package_path_and_different_working_directory': 'passed',
         'unsupported_build_install_rejection': 'passed',
         'automatic_restore_and_reinstall': 'passed',
+        'steam_update_reapply_preserves_previous_backup': 'passed' if steam_update_checked else 'not exercised; previous build backup unavailable',
         'tampered_pck_reinstall_rejection': 'passed', 'updated_exe_reinstall_rejection': 'passed',
         'tampered_pck_restore_rejection': 'passed',
         'updated_exe_restore_rejection': 'passed', 'unchanged_original_resource_entries': unchanged_count,
