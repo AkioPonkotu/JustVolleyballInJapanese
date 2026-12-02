@@ -37,7 +37,7 @@ def main():
     (folder / 'runtime.log').write_text(log, encoding='utf-8')
     rows = [json.loads(line.removeprefix('UPDATE_RUNTIME_JSON ')) for line in log.splitlines() if line.startswith('UPDATE_RUNTIME_JSON ')]
     if not rows:
-        raise RuntimeError('Probe did not finish; inspect ' + str(folder / 'runtime.log'))
+        raise RuntimeError(f'Probe did not finish (exit {process.returncode}); inspect ' + str(folder / 'runtime.log'))
     result = rows[-1] | {'source_pck_sha256': sha256(data), 'exit_code': process.returncode, 'runtime_errors': log.count('ERROR:')}
     save(args.output, result)
     print(json.dumps(result, ensure_ascii=False, indent=2))

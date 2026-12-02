@@ -5,10 +5,10 @@
   "original_pck_sha256": "ac8890236e4032deec40e0995a7b2e8a0e9a5c3e76f4781f0b164525f677d34e",
   "original_exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
   "key_offset": 81005808,
-  "catalog_entries": 2631,
-  "unique_messages": 2428,
+  "catalog_entries": 2632,
+  "unique_messages": 2429,
   "message_context_counts": {
-    "default": 1857,
+    "default": 1858,
     "titles": 571
   },
   "guide_display_fields": 203,
@@ -224,10 +224,10 @@
     {
       "path": "game/ui/gifts_page.gdc",
       "mode": "bsdiff",
-      "result_sha256": "a24254851cb7cc2114ea61045edd514034589add2e092fde8e9b155e261063cb",
+      "result_sha256": "964faf0642cf96e68d0465f540a43593ccf382aed087b9479bd0a3c86e1d7bbb",
       "source_sha256": "90ea94bc376ce31031705771afc874e7bbf4e604051a015b19429f5d266ea072",
       "payload": "payload/ebe87bd8ed658f98.bsdiff",
-      "payload_sha256": "50724a324f16dc8df633dc1e5efaa1c6592857861eee9f7906524a97ade03840"
+      "payload_sha256": "b3db2c1a6f6fe0ec71fec92061f8ba9384021542947708d9c97906fba0c1ad97"
     },
     {
       "path": "game/ui/how_to_text.json",
@@ -388,9 +388,9 @@
     {
       "path": "jvja/messages.json",
       "mode": "add",
-      "result_sha256": "f4355aa2627da325a6e2b36c427a6132245ef42ba0a60e6461be639d01bc4ad7",
+      "result_sha256": "9a9193839ae545e075766723b91707701b5dd8c20f106bf773853c21843d412f",
       "payload": "payload/a45272f1b4a0ddae.bin",
-      "payload_sha256": "f4355aa2627da325a6e2b36c427a6132245ef42ba0a60e6461be639d01bc4ad7"
+      "payload_sha256": "9a9193839ae545e075766723b91707701b5dd8c20f106bf773853c21843d412f"
     }
   ]
 }

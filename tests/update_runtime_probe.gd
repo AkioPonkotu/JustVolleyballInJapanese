@@ -31,6 +31,11 @@ func _ready() -> void:
 		await get_tree().process_frame
 	checks["open_all_format"] = page.find_child("OpenAll", true, false).text == "すべて開封（2個）"
 	checks["open_button_translation"] = page.tr(page.find_child("OpenGift", true, false).text) == "開封！"
+	checks["opened_translation"] = page.tr("opened") == "開封済み"
+	checks["composed_rarity"] = false
+	for label in page.find_children("*", "Label", true, false):
+		if label.text.begins_with("コモン "):
+			checks["composed_rarity"] = true
 	var reward := Gifts.open(p, false)
 	checks["open_retains_gameplay"] = not reward.is_empty() and Gifts.have(p) == 1 and Gifts.opened(p) == 1
 	page.refresh()

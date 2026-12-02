@@ -35852,5 +35852,35 @@
       "path": "game/stage/stage.gd",
       "line": 819
     }
+  ],
+  "winter.5023662705d96810": [
+    {
+      "path": "game/core/achievement_catalog.gd",
+      "line": 306
+    },
+    {
+      "path": "game/core/achievements.gd",
+      "line": 752
+    },
+    {
+      "path": "game/core/gifts.gd",
+      "line": 127
+    },
+    {
+      "path": "game/core/gifts.gd",
+      "line": 144
+    },
+    {
+      "path": "game/core/gifts.gd",
+      "line": 305
+    },
+    {
+      "path": "game/core/gifts.gd",
+      "line": 305
+    },
+    {
+      "path": "game/ui/gifts_page.gd",
+      "line": 175
+    }
   ]
 }

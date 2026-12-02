@@ -22,6 +22,13 @@ def main():
     installed_before = sha256((game / 'volleyball.pck').read_bytes())
     previous_backup = game / 'volleyball.pck.ja-backup'
     previous_receipt = game / 'volleyball-ja-receipt.json'
+    if previous_backup.exists() and sha256(previous_backup.read_bytes()) == manifest['original_pck_sha256']:
+        for archived in sorted(game.glob('volleyball.pck.ja-backup.previous-*')):
+            suffix = archived.name.removeprefix('volleyball.pck.ja-backup')
+            archived_receipt = game / ('volleyball-ja-receipt.json' + suffix)
+            if archived_receipt.is_file():
+                previous_backup, previous_receipt = archived, archived_receipt
+                break
     steam_update_checked = False
     original_path = game / 'volleyball.pck'
     if installed_before != manifest['original_pck_sha256']:

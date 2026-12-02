@@ -48,6 +48,9 @@ def main():
     baseline = json.loads((ROOT / 'evidence/installed-build.json').read_text(encoding='utf-8-sig'))
     hashes = {item['name']: item['sha256'].lower() for item in baseline['files']}
     original = (args.game_dir / 'volleyball.pck').read_bytes()
+    backup = args.game_dir / 'volleyball.pck.ja-backup'
+    if sha256(original) != hashes['volleyball.pck'] and backup.is_file():
+        original = backup.read_bytes()
     exe = (args.game_dir / 'volleyball.exe').read_bytes()
     if sha256(original) != hashes['volleyball.pck'] or sha256(exe) != hashes['volleyball.exe']:
         raise ValueError('Game build differs from the analyzed build; refusing to build')
@@ -130,6 +133,17 @@ def main():
             if patched.count(anchor) != 1:
                 raise ValueError('Gift box name expression changed')
             patched = patched.replace(anchor, '[TranslationServer.translate(box_color(box)), "" if sh == "box" else String(TranslationServer.translate(sh)) + " "]')
+        if rel == 'game/ui/gifts_page.gd':
+            anchor = 'Gifts.RARITY_NAMES[rare]'
+            if patched.count(anchor) != 2:
+                raise ValueError('Gift rarity expressions changed')
+            patched = patched.replace(anchor, 'String(TranslationServer.translate(' + anchor + '))')
+            patched = patched.replace('var k: = Gifts.entry_kind(e)', 'var k: = String(TranslationServer.translate(Gifts.entry_kind(e)))')
+            source = ' (already owned everything it could be)'
+            anchor = 'k += ' + json.dumps(source)
+            if patched.count(anchor) != 1:
+                raise ValueError('Gift duplicate reward label changed')
+            patched = patched.replace(anchor, 'k += ' + json.dumps(messages[source], ensure_ascii=False))
         if patched != text:
             target = staging / rel
             target.parent.mkdir(parents=True, exist_ok=True)

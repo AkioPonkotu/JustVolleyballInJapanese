@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-02T10:15:36.813532+09:00",
+  "build_id": "27074217",
+  "installed_pck_sha256": "245b45ac4aa7785ab0dacbd1da240a4d10be96aab624b21a40599b76e205d9f5",
+  "original_backup_sha256": "ac8890236e4032deec40e0995a7b2e8a0e9a5c3e76f4781f0b164525f677d34e",
+  "exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
+  "previous_build_backup_preserved": true,
+  "previous_receipt_preserved": true,
+  "release_exe_sha256": "1e90cd7e179ffe27e6293dc60b9b8fe19cb435da16128149f4492e66b0825874",
+  "installed_resources_verified": 48,
+  "unchanged_original_resource_entries": 14077,
+  "receipt_matches": true,
+  "applied_with": "Standalone EXE --install",
+  "game_left_in": "Japanese patch installed for build 27074217"
+}

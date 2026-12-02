@@ -1,9 +1,9 @@
 {
   "build_id": "27074217",
-  "catalog_entries": 2631,
-  "runtime_messages": 2428,
+  "catalog_entries": 2632,
+  "runtime_messages": 2429,
   "message_context_counts": {
-    "default": 1857,
+    "default": 1858,
     "titles": 571
   },
   "guide_display_fields": 203,
@@ -23,5 +23,5 @@
   "unchanged_original_resource_entries": 14077,
   "changed_resource_hashes": "all verified",
   "installed_game_modified": false,
-  "release_exe_sha256": "80065382237720967a68f7ac57523d20cf843f9d08660d2f442bde0332042078"
+  "release_exe_sha256": "1e90cd7e179ffe27e6293dc60b9b8fe19cb435da16128149f4492e66b0825874"
 }

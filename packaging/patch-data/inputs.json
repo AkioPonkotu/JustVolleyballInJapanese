@@ -4,7 +4,7 @@
   "assets/fonts/NotoSansJP.ttf": "f4b373b226668ee33a6e54b02823dcd2d1209f17159f777421ae8c2275160369",
   "mod/bootstrap.gd": "ec47816ad27d3220c2d16cabfc4a959566ce695edd4a466acb008c4152139c3e",
   "mod/menu_layout.gd": "3a1dac8bb615edcbaa8cef45d62b4f6d5988c990ebb449167219097a295e16bf",
-  "tools/build_patch.py": "af7a221f75f31650b42e9a4b265e89d78a151c5e16f6c6e1d98230a02f7d863a",
+  "tools/build_patch.py": "bc9e41f68e2e3e368f2a87c36d8972a8feecab549339f846393591e370b9c7f9",
   "tools/catalog.py": "675b3260df74995db18e48571da16982d73298373186dfe8828a97f5e4ec89a2",
   "translations/ja/achievements.json": "56597c0d6b730264475aaea81a0ea0861b7a288ccf05580674902733b0f7fd3b",
   "translations/ja/character.json": "866295d7b8a18b87d7fc4745fb9392d5dacfb3fee80fc21902b40a19f62b42f5",
@@ -17,5 +17,5 @@
   "translations/ja/titles.json": "2e5e9128b1adb801c201b4a91c26cd9e6853eac3e87b5aea93002497cebc376b",
   "translations/ja/tutorial.json": "55754c6a7592f3c783030382481b10f7cfdf6b0f4b6caeacfd182a3c56099f8a",
   "translations/ja/ui.json": "bc189dc1c7528a592289aa43c6dac3688e8c99bbabdbc6d1ba8c80802e8e6b37",
-  "translations/ja/winter.json": "72aa6a77a374a5989009af80a5857f1dbc130c667b6f9bb7d508226ccc7e741d"
+  "translations/ja/winter.json": "d29447945b6ad7da99fbde916fa9775a1a0e5f718d1482aabe09bed1ad7f33cc"
 }
