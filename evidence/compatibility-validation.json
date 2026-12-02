@@ -1,0 +1,192 @@
+{
+  "passed": true,
+  "simulated_unknown_build": true,
+  "workspace": "F:\\Github\\JustVolleyballInJapanese\\work\\compatibility-validation\\run-yltrin2w",
+  "installer_sha256": "c4e913a289db7eeda52dbc0c20e05a82989d711cea731f3e0ecf63e8ec3a6065",
+  "runtime_versions": {
+    "apply_protocol": 1,
+    "bootstrap": "1.0.0",
+    "engine": "1.1.0",
+    "helper": "1.1.0",
+    "loader": "10.1.0",
+    "translation": "1.0.5.2"
+  },
+  "manual": {
+    "probe": {
+      "checks": {
+        "changed_guide_preserved": true,
+        "japanese_font": true,
+        "known_message": true,
+        "locale": true,
+        "unknown_message": true
+      },
+      "passed": true
+    },
+    "receipt": {
+      "original_sha256": "3ed84c6120b24f96616450a9df8df4614d37c4673e34a3cc9c552d1928044053",
+      "exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
+      "patched_sha256": "c5ca959d6f530f381bb35771d3470b805dfa08557876455031259d96f27181a7",
+      "mode": "compatible",
+      "applied_files": [
+        "game/character/accessory_catalog.gdc",
+        "game/character/locker.gdc",
+        "game/character/locker_split.gdc",
+        "game/character/look_missing.gdc",
+        "game/character/player_card.gdc",
+        "game/character/studio/locker_studio.gdc",
+        "game/core/achievement_catalog.gdc",
+        "game/core/career.gdc",
+        "game/core/game_config.gdc",
+        "game/core/gifts.gdc",
+        "game/core/input_binds.gdc",
+        "game/core/profile_store.gdc",
+        "game/gifts/gift_opening.gdc",
+        "game/guide/guide_tokens.gdc",
+        "game/main/main.gdc",
+        "game/net/net.gdc",
+        "game/net/ranked.gdc",
+        "game/replay/replay_viewer.gdc",
+        "game/shop/shop.gdc",
+        "game/titles/title_catalog.gdc",
+        "game/ui/awards_page.gdc",
+        "game/ui/boot/gpu_notice.gdc",
+        "game/ui/career_page.gdc",
+        "game/ui/cfg_panel.gdc",
+        "game/ui/chat_panel.gdc",
+        "game/ui/feedback_panel.gdc",
+        "game/ui/gifts_page.gdc",
+        "game/ui/hud.gdc",
+        "game/ui/lobby/lobby_panel.gdc",
+        "game/ui/lobby/rules_strip.gdc",
+        "game/ui/menu.gdc",
+        "game/ui/pause_menu.gdc",
+        "game/ui/player_list_overlay.gdc",
+        "game/ui/player_menu.gdc",
+        "game/ui/rank_change.gdc",
+        "game/ui/rank_up.gdc",
+        "game/ui/reconnect_card.gdc",
+        "game/ui/report_popup.gdc",
+        "game/ui/settings_panel.gdc",
+        "game/ui/title_editor.gdc",
+        "game/ui/tutorial_overlay.gdc",
+        "game/ui/votekick_ui.gdc",
+        "jvja/JVVolleyballJP-ExtraBold.ttf",
+        "jvja/JVVolleyballJP-SemiBold.ttf",
+        "jvja/bootstrap.gd",
+        "jvja/menu_layout.gd",
+        "jvja/messages.json"
+      ],
+      "skipped_files": [
+        "game/ui/how_to_text.json"
+      ]
+    },
+    "restored": true
+  },
+  "automatic": {
+    "probe": {
+      "checks": {
+        "changed_guide_preserved": true,
+        "japanese_font": true,
+        "known_message": true,
+        "locale": true,
+        "unknown_message": true
+      },
+      "passed": true
+    },
+    "receipt": {
+      "original_sha256": "3ed84c6120b24f96616450a9df8df4614d37c4673e34a3cc9c552d1928044053",
+      "exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
+      "patched_sha256": "c5ca959d6f530f381bb35771d3470b805dfa08557876455031259d96f27181a7",
+      "mode": "compatible",
+      "applied_files": [
+        "game/character/accessory_catalog.gdc",
+        "game/character/locker.gdc",
+        "game/character/locker_split.gdc",
+        "game/character/look_missing.gdc",
+        "game/character/player_card.gdc",
+        "game/character/studio/locker_studio.gdc",
+        "game/core/achievement_catalog.gdc",
+        "game/core/career.gdc",
+        "game/core/game_config.gdc",
+        "game/core/gifts.gdc",
+        "game/core/input_binds.gdc",
+        "game/core/profile_store.gdc",
+        "game/gifts/gift_opening.gdc",
+        "game/guide/guide_tokens.gdc",
+        "game/main/main.gdc",
+        "game/net/net.gdc",
+        "game/net/ranked.gdc",
+        "game/replay/replay_viewer.gdc",
+        "game/shop/shop.gdc",
+        "game/titles/title_catalog.gdc",
+        "game/ui/awards_page.gdc",
+        "game/ui/boot/gpu_notice.gdc",
+        "game/ui/career_page.gdc",
+        "game/ui/cfg_panel.gdc",
+        "game/ui/chat_panel.gdc",
+        "game/ui/feedback_panel.gdc",
+        "game/ui/gifts_page.gdc",
+        "game/ui/hud.gdc",
+        "game/ui/lobby/lobby_panel.gdc",
+        "game/ui/lobby/rules_strip.gdc",
+        "game/ui/menu.gdc",
+        "game/ui/pause_menu.gdc",
+        "game/ui/player_list_overlay.gdc",
+        "game/ui/player_menu.gdc",
+        "game/ui/rank_change.gdc",
+        "game/ui/rank_up.gdc",
+        "game/ui/reconnect_card.gdc",
+        "game/ui/report_popup.gdc",
+        "game/ui/settings_panel.gdc",
+        "game/ui/title_editor.gdc",
+        "game/ui/tutorial_overlay.gdc",
+        "game/ui/votekick_ui.gdc",
+        "jvja/JVVolleyballJP-ExtraBold.ttf",
+        "jvja/JVVolleyballJP-SemiBold.ttf",
+        "jvja/bootstrap.gd",
+        "jvja/menu_layout.gd",
+        "jvja/messages.json"
+      ],
+      "skipped_files": [
+        "game/ui/how_to_text.json"
+      ]
+    },
+    "events": [
+      {
+        "time": 1796203526.3228455,
+        "event": "manual-action",
+        "action": "--install",
+        "auto": true
+      },
+      {
+        "time": 1796203545.6629546,
+        "event": "update-applied",
+        "versions": {
+          "apply_protocol": 1,
+          "bootstrap": "1.0.0",
+          "engine": "1.1.0",
+          "helper": "1.1.0",
+          "loader": "10.1.0",
+          "translation": "1.0.5.2"
+        },
+        "mode": "compatible",
+        "skipped_files": [
+          "game/ui/how_to_text.json"
+        ]
+      },
+      {
+        "time": 1796203545.6654587,
+        "event": "helper-finished"
+      },
+      {
+        "time": 1796203545.7095072,
+        "event": "game-restarted"
+      }
+    ],
+    "preflight_did_not_change_pck": true,
+    "runtime_hashes_verified": true,
+    "repeat_update_skipped": true,
+    "restored": true
+  },
+  "installed_game_unchanged": true
+}

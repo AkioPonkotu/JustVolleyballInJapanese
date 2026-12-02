@@ -119,11 +119,11 @@ class CompatibilityTests(unittest.TestCase):
 
     def test_added_resource_conflict_is_rejected(self):
         manifest = updater.read_json(self.package / 'manifest.json')
-        manifest['files'].append({'path': 'optional.txt', 'mode': 'add', 'payload': 'optional.diff',
+        manifest['files'].append({'path': 'foreign.txt', 'mode': 'add', 'payload': 'optional.diff',
                                   'payload_sha256': sha256((self.package / 'optional.diff').read_bytes())})
         updater.atomic_json(self.package / 'manifest.json', manifest)
-        self.replace_original({'new.txt': b'new game'})
-        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+        self.replace_original({'foreign.txt': b'new game resource'})
+        with self.assertRaisesRegex(ValueError, 'already exists'):
             self.install()
 
 
@@ -175,6 +175,32 @@ class AutomaticCompatibilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Game changed'):
             updater.apply_staged(self.game, stage)
         self.assertEqual(t.snapshot(), before)
+
+    def test_an_incompatible_candidate_does_not_hide_a_matching_one(self):
+        t = self.fixture
+        t.install()
+        (self.game / 'volleyball.exe').write_bytes(bytes(range(32)) + b'new code')
+        feed = t.feed()
+        feed['patches'].insert(0, feed['patches'][0] | {'manifest_sha256': '0' * 64})
+        stage = updater.stage_update(self.game, t.signed(feed), t.fetch)
+        self.assertEqual(updater.read_json(stage / 'plan.json')['manifest_sha256'], feed['patches'][1]['manifest_sha256'])
+
+    def test_compatibility_apply_failure_rolls_back_new_game_and_old_metadata(self):
+        t = self.fixture
+        t.install()
+        new = self.game / 'new.pck'
+        Pack(t.fixture.original, bytes(range(32))).write_patched(new, {'new.txt': b'new English'})
+        new.replace(self.game / 'volleyball.pck')
+        before = t.snapshot()
+        stage = updater.stage_update(self.game, t.signed(t.feed()), t.fetch)
+        def run_engine(command, **kwargs):
+            updater.patch_main(command[2:] + ['--install', '--compatible'])
+        with patch('auto_update.subprocess.run', side_effect=run_engine), \
+                patch('auto_update.cache_package', side_effect=OSError('disk full')):
+            with self.assertRaises(OSError):
+                updater.apply_staged(self.game, stage)
+        self.assertEqual(t.snapshot(), before)
+        self.assertFalse(list(self.game.glob('volleyball.pck.ja-backup.previous-*')))
 
     def test_incompatible_initialization_continues_launch_without_helper(self):
         t = self.fixture
