@@ -38,7 +38,7 @@ func _ready() -> void:
 	var guide = JSON.parse_string(FileAccess.get_file_as_string("res://game/ui/how_to_text.json"))
 	var body: String = guide.categories[9].groups[1].sections[0].body[0]
 	checks["guide_keys"] = body.contains("{kb:callout_9}") and body.contains("{kb:callout_10}") and body.contains("オンライン")
-	checks["quick_chat"] = TranslationServer.translate("Bring it!") == "来い！" and TranslationServer.translate("Get back!") == "下がって！"
+	await _check_callouts()
 	var page := GiftsPage.new()
 	page.position = Vector2(80, 80)
 	page.size = Vector2(1100, 650)
@@ -67,3 +67,55 @@ func _ready() -> void:
 		okay = okay and bool(checks[key])
 	print("UPDATE_RUNTIME_JSON ", JSON.stringify({"passed": okay, "checks": checks}))
 	get_tree().quit(0 if okay else 1)
+
+
+# Exercise every dictionary entry; use a real renderer for Label3D display checks.
+func _check_callouts() -> void:
+	var expected := ["任せて！", "ナイス！", "ごめん！", "ドンマイ！", "ワンタッチ！", "やった！",
+		"ありがとう！", "速攻！", "高く！", "ハイタッチ！", "来い！", "下がって！"]
+	checks["callout_count"] = Player.CALLOUTS.size() == expected.size()
+	checks["quick_setting"] = TranslationServer.translate("quick!") == "速攻！"
+	for idx in Player.CALLOUTS.size():
+		checks["callout_dictionary_%d" % idx] = TranslationServer.translate(String(Player.CALLOUTS[idx].t)) == expected[idx]
+	# The dummy renderer can crash while updating Japanese Label3D geometry.
+	if DisplayServer.get_name() == "headless":
+		return
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 10.0
+	camera.position.z = 12.0
+	add_child(camera)
+	camera.make_current()
+	var player: Player = load("res://game/player/player.tscn").instantiate()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(player)
+	var previews: Array[Label3D] = []
+	for idx in Player.CALLOUTS.size():
+		if idx == Player.CALLOUT_HIGH_FIVE:
+			# The game intentionally shows only a gesture for this call.
+			continue
+		player.show_callout(idx, false, false, 0)
+		checks["callout_display_%d" % idx] = player.callout_label.visible and player.callout_label.can_auto_translate() and player.callout_label.tr(player.callout_label.text) == expected[idx]
+		var preview := player.callout_label.duplicate() as Label3D
+		preview.position = Vector3((idx % 3 - 1) * 5.5, 3.5 - (idx / 3) * 2.0, 0.0)
+		preview.scale = Vector3.ONE
+		add_child(preview)
+		previews.append(preview)
+		var caption := Label3D.new()
+		caption.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		caption.text = Player.CALLOUTS[idx].t
+		caption.font_size = 24
+		caption.position = preview.position + Vector3(0.0, -0.55, 0.0)
+		add_child(caption)
+		previews.append(caption)
+		await get_tree().process_frame
+	player.hide_callout()
+	player.hide()
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--callout-screenshot="):
+			await RenderingServer.frame_post_draw
+			var result := get_viewport().get_texture().get_image().save_png(argument.trim_prefix("--callout-screenshot="))
+			checks["callout_screenshot"] = result == OK
+	for preview in previews:
+		preview.queue_free()
+	camera.queue_free()

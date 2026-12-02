@@ -12,10 +12,10 @@
     "jvja/JVVolleyballJP-SemiBold.ttf",
     "jvja/JVVolleyballJP-ExtraBold.ttf"
   ],
-  "catalog_entries": 2632,
-  "unique_messages": 2429,
+  "catalog_entries": 2642,
+  "unique_messages": 2439,
   "message_context_counts": {
-    "default": 1858,
+    "default": 1868,
     "titles": 571
   },
   "guide_display_fields": 203,
@@ -395,9 +395,9 @@
     {
       "path": "jvja/messages.json",
       "mode": "add",
-      "result_sha256": "d7e8fc978240c25b9ff6f299cbcdcebc138aa832858746854b684c3884fcbfe4",
+      "result_sha256": "c1952f795d781102b8711fd41456b34ac37a2be556f06e84228563fda522864f",
       "payload": "payload/a45272f1b4a0ddae.bin",
-      "payload_sha256": "d7e8fc978240c25b9ff6f299cbcdcebc138aa832858746854b684c3884fcbfe4"
+      "payload_sha256": "c1952f795d781102b8711fd41456b34ac37a2be556f06e84228563fda522864f"
     }
   ]
 }

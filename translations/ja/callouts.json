@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "locale": "ja",
+  "domain": "callouts",
+  "entries": {
+    "callouts.516e76a921d5ef71": {
+      "source": "I got it!",
+      "ja": "任せて！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.1eff8a6a46836f53": {
+      "source": "Nice!",
+      "ja": "ナイス！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.9317a84bd54abe32": {
+      "source": "Sorry!",
+      "ja": "ごめん！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.11add8e92d0ca71e": {
+      "source": "Don't mind!",
+      "ja": "ドンマイ！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.ddd3f5da3adcf0b1": {
+      "source": "One touch!",
+      "ja": "ワンタッチ！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.67f9f733fd7fadcc": {
+      "source": "Yeah!",
+      "ja": "やった！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.1aa7b1c1d5fb1fd6": {
+      "source": "Thanks!",
+      "ja": "ありがとう！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.13a6464178201796": {
+      "source": "Quick!",
+      "ja": "速攻！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.05dff4598022c6e0": {
+      "source": "High!",
+      "ja": "高く！",
+      "status": "reviewed",
+      "note": ""
+    },
+    "callouts.c1f1031e93e1d164": {
+      "source": "High five!",
+      "ja": "ハイタッチ！",
+      "status": "reviewed",
+      "note": ""
+    }
+  }
+}
