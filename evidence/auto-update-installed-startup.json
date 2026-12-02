@@ -2,7 +2,7 @@
   "direct_exit_code": 0,
   "installed_dll_called_updater": true,
   "duplicate_exit_code": 0,
-  "duplicate_seconds": 0.04700000000048021,
+  "duplicate_seconds": 0.046999999998661224,
   "first_process_survived_duplicate": true,
   "runtime_errors": 0
 }

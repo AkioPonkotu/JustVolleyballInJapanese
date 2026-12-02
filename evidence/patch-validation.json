@@ -1,5 +1,5 @@
 {
-  "build_id": "27074217",
+  "build_id": "27080244",
   "catalog_entries": 2632,
   "runtime_messages": 2429,
   "message_context_counts": {
@@ -23,5 +23,5 @@
   "unchanged_original_resource_entries": 14077,
   "changed_resource_hashes": "all verified",
   "installed_game_modified": false,
-  "release_exe_sha256": "04a20002c57ab0379e7b67cf21fb375f6822ea3d869a1916b2d117415ea26354"
+  "release_exe_sha256": "311b099a67583619995d8325d1143bcfabd70334152efb4828fadfc68b999654"
 }

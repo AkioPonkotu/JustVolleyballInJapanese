@@ -1,0 +1,15 @@
+{
+  "build_id": "27080244",
+  "translation_version": "1.0.5.2",
+  "published_release": "https://github.com/AkioPonkotu/JustVolleyballInJapanese/releases/tag/build-20-1",
+  "ci_run": "https://github.com/AkioPonkotu/JustVolleyballInJapanese/actions/runs/46848675958",
+  "signature_and_archive_hashes_valid": true,
+  "installed_pck_sha256": "a01e3eab6912db8084b12a7024acf8ae2386aa92d7004d7533c66efb67665f0d",
+  "backup_sha256": "e27c69c8e8aa23bb16c4d36e00f3d1626aef91b8bf1f01e72f27b027788e0700",
+  "previous_backup_preserved": true,
+  "receipt_matches": true,
+  "installed_resources_verified": 48,
+  "auto_update_enabled": true,
+  "runtime_matches_signed_release": true,
+  "published_exe_sha256": "c8d50dc25e29689267777a6f293b28d9b0fe41fd36b00be423b2a5340507b0bb"
+}
