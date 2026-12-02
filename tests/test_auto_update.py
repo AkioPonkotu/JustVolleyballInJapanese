@@ -193,11 +193,12 @@ class UpdateTests(unittest.TestCase):
         self.install()
         (self.game / 'volleyball.exe').write_bytes(b'unsupported new game')
         before = {name: (self.game / name).read_bytes() for name in ('volleyball.exe', 'volleyball.pck', 'volleyball.pck.ja-backup')}
-        updater.manual_action(self.game, self.package, '--disable-auto-update')
+        updater.manual_action(self.game, self.package, '--disable-auto-update', auto=True, runtime=self.runtime)
         self.assertEqual({name: (self.game / name).read_bytes() for name in before}, before)
         self.assertFalse(updater.state_for(self.game)['enabled'])
         for path in updater.RUNTIME_PATHS.values():
             self.assertFalse((self.game / path).exists())
+        self.assertFalse((self.game / '.jvja/cache').exists())
 
     def test_archive_rejects_traversal_backslash_and_duplicate_names(self):
         for files in ({'../escape': b'bad'}, {'C:/evil': b'bad'}, {'x\\evil': b'bad'}, {'a': b'a', 'A': b'b'}):

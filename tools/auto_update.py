@@ -202,7 +202,7 @@ def manual_action(game, package, action, auto=False, runtime=None):
             else:
                 disable_runtime(game)
     log(game, 'manual-action', action=action, auto=auto)
-    if not auto or action == '--restore':
+    if not (auto and action == '--install'):
         for name in ('cache', 'staging', 'helpers'):
             shutil.rmtree(game / '.jvja' / name, ignore_errors=True)
 

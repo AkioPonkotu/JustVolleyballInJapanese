@@ -1,7 +1,7 @@
 {
   "bootstrap": "1.0.0",
   "loader": "10.1.0",
-  "engine": "1.0.1",
+  "engine": "1.0.2",
   "helper": "1.0.0",
   "translation": "1.0.5.1",
   "apply_protocol": 1
