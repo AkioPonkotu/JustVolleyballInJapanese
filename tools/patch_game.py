@@ -17,9 +17,9 @@ def game_not_running():
             raise ValueError('Close Just Volleyball before installing or restoring the patch')
 
 
-def prepare(game, package):
+def prepare(game, package, original_path=None):
     manifest = json.loads((package / 'manifest.json').read_text(encoding='utf-8'))
-    original = (game / 'volleyball.pck').read_bytes()
+    original = (original_path or game / 'volleyball.pck').read_bytes()
     exe = (game / 'volleyball.exe').read_bytes()
     if sha256(original) != manifest['original_pck_sha256'] or sha256(exe) != manifest['original_exe_sha256']:
         raise ValueError('Unsupported game build. No files were changed. Rebuild for the new version.')
@@ -46,6 +46,46 @@ def prepare(game, package):
             raise ValueError(f'Patched resource checksum mismatch: {item["path"]}')
         replacements[item['path']] = contents
     return manifest, pack, replacements
+
+
+def installation_source(game, package):
+    """Validate existing state before restoring or retiring any backup."""
+    live = game / 'volleyball.pck'
+    backup = game / 'volleyball.pck.ja-backup'
+    receipt = game / 'volleyball-ja-receipt.json'
+    if not backup.exists() and not receipt.exists():
+        return live, False
+    if not backup.is_file() or not receipt.is_file():
+        raise ValueError('Patch backup or receipt is missing; cannot safely reapply')
+    state = json.loads(receipt.read_text(encoding='utf-8'))
+    if sha256(backup.read_bytes()) != state.get('original_sha256'):
+        raise ValueError('Patch backup was changed; refusing to reapply')
+    live_hash = sha256(live.read_bytes())
+    exe_hash = sha256((game / 'volleyball.exe').read_bytes())
+    if live_hash == state.get('patched_sha256') and exe_hash == state.get('exe_sha256'):
+        return backup, False
+    manifest = json.loads((package / 'manifest.json').read_text(encoding='utf-8'))
+    if live_hash == manifest['original_pck_sha256'] and exe_hash == manifest['original_exe_sha256']:
+        return live, True
+    raise ValueError('Game was updated or changed; this patch does not support the current files')
+
+
+def archive_previous_backup(game):
+    """Keep the old build separately when Steam has supplied a supported new PCK."""
+    backup = game / 'volleyball.pck.ja-backup'
+    receipt = game / 'volleyball-ja-receipt.json'
+    state = json.loads(receipt.read_text(encoding='utf-8'))
+    suffix = '.previous-' + sha256(backup.read_bytes())[:12]
+    targets = [path.with_name(path.name + suffix) for path in (backup, receipt)]
+    if any(path.exists() for path in targets):
+        raise ValueError('An archived backup already exists; keep it safe before reapplying')
+    os.replace(backup, targets[0])
+    try:
+        os.replace(receipt, targets[1])
+    except BaseException:
+        os.replace(targets[0], backup)
+        raise
+    print('Preserved the previous game backup and receipt as ' + suffix)
 
 
 def restore_original(game):
@@ -81,11 +121,11 @@ def main(argv=None):
         game_not_running()
         restore_original(game)
         return
+    source, steam_updated = live, False
     if args.install:
         game_not_running()
-        if backup.exists() or receipt.exists():
-            restore_original(game)
-    manifest, pack, replacements = prepare(game, args.package)
+        source, steam_updated = installation_source(game, args.package)
+    manifest, pack, replacements = prepare(game, args.package, source)
     output = args.output.resolve() if args.output else game / 'volleyball.pck.ja-tmp'
     if output in {live, backup} or output.exists():
         raise ValueError('Output must be a new file, separate from the game and backup')
@@ -96,6 +136,10 @@ def main(argv=None):
         if check.read(path) != expected:
             raise ValueError(f'Written resource verification failed: {path}')
     if args.install:
+        if steam_updated:
+            archive_previous_backup(game)
+        elif source == backup:
+            restore_original(game)
         state = {'original_sha256': manifest['original_pck_sha256'], 'exe_sha256': manifest['original_exe_sha256'],
                  'patched_sha256': sha256(output.read_bytes())}
         # A receipt is written first; a failed swap rolls back and removes it.

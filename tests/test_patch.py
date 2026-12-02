@@ -97,6 +97,36 @@ class InstallTests(unittest.TestCase):
                                  before)
                 self.assertFalse((self.game / 'volleyball.pck.ja-tmp').exists())
 
+    def test_steam_update_keeps_old_backup_and_restores_new_build(self):
+        self.run_patch('--install')
+        old_receipt = self.receipt.read_bytes()
+        # Steam replaces the PCK, leaving the previous patch's metadata behind.
+        new_pack = self.game / 'updated.pck'
+        Pack(self.original, bytes(range(32))).write_patched(new_pack, {'new.txt': b'new game content'})
+        self.original = new_pack.read_bytes()
+        self.live.write_bytes(self.original)
+        self.write_package('新版の日本語')
+        self.run_patch('--install')
+        self.assertEqual(self.backup.read_bytes(), self.original)
+        archived = list(self.game.glob('volleyball.pck.ja-backup.previous-*'))
+        self.assertEqual(len(archived), 1)
+        self.assertEqual(sha256(archived[0].read_bytes()), json.loads(old_receipt)['original_sha256'])
+        self.assertEqual(next(self.game.glob('volleyball-ja-receipt.json.previous-*')).read_bytes(), old_receipt)
+        current = Pack(self.live.read_bytes(), bytes(range(32)))
+        self.assertEqual(current.read('new.txt'), b'new game content')
+        self.assertEqual(current.read('text.txt'), '新版の日本語'.encode())
+        self.run_patch('--restore')
+        self.assertEqual(self.live.read_bytes(), self.original)
+
+    def test_corrupt_package_does_not_restore_installed_patch(self):
+        self.run_patch('--install')
+        paths = (self.live, self.backup, self.receipt)
+        before = [path.read_bytes() for path in paths]
+        (self.package / 'text.diff').write_bytes(b'corrupt payload')
+        with self.assertRaisesRegex(ValueError, 'Corrupt patch payload'):
+            self.run_patch('--install')
+        self.assertEqual([path.read_bytes() for path in paths], before)
+
 
 class PackTests(unittest.TestCase):
     def test_encrypted_append_and_checksum(self):
