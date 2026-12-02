@@ -78,3 +78,37 @@ Workshopは購読済みコンテンツをゲーム起動前に更新する仕組
 4. 更新履歴を基に、壊れやすいスクリプトの改変を減らす。開発元と協力できる場合は公式の翻訳読み込み口も検討する。
 
 今回の成果は方式調査であり、自動更新機能や起動試作は未実装。
+
+## 起動時に自動適用する方法の追加調査
+
+同日の追加Web調査。以下は実装方式の評価であり、本作での起動試験結果ではない。前述のビルド番号と件数は初回調査時点の値である。
+
+### Steamのプレイから更新ツールを経由する
+
+Windows向けの実装例として [steam-wrapper-launcher](https://github.com/chdonncha/steam-wrapper-launcher) がある。Steam起動オプションに `"C:\Tools\JustVolleyballJA\JustVolleyballJA.exe" --launch %command%` のような設定を一度行い、更新ツールに本来のゲームの起動コマンドを渡す方式を推奨する。このコマンドは将来実装するツール向けの例であり、現在のパッチEXEには `--launch` は実装されていない。
+
+処理順は、Steamによる起動準備、更新ツールの実行、対応する日本語化データの取得と検証、必要時の適用、元のゲームの実行とする。通常のSteamの「プレイ」を入口にでき、ゲーム本体のEXEを置き換える必要がない。Steam起動オプションを使わずにEXEを直接実行すると、この処理は通らない。
+
+参照例は渡された引数を無視する用途のツールであり、そのまま流用するという提案ではない。本作向けにはゲームへの引数、作業ディレクトリ、環境を保持し、子プロセスの終了まで必要に応じて待機する。更新ツールからSteamの同じ起動経路を再呼び出して循環しないようにし、Steam APIが再起動を要求する場合も確認する。[SteamAPI_RestartAppIfNecessary](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_RestartAppIfNecessary) はSteam経由の再起動を発生させ得る。
+
+### EXEの直接起動時にも確認する
+
+現在の日本語化に起動時の更新確認を追加する案は技術的に成立する。Godotの [HTTPRequest](https://docs.godotengine.org/en/stable/tutorials/networking/http_request_class.html) で更新情報・データを取得し、更新が必要なら外部ヘルパーを起動してゲームを終了する。ヘルパーがそのゲームプロセスの終了を待ち、パッチを適用して再起動する設計である。Godotの [OS.create_process](https://docs.godotengine.org/en/stable/classes/class_os.html#class-os-method-create-process) はゲーム終了後も独立して動く外部プロセスを起動できる。実行中のPCKを交換する設計は避ける。
+
+ただし、確認処理が改変PCKに入っている場合、SteamがPCKを新品に更新すると、その確認処理もなくなる。したがって「翻訳だけの更新」には便利でも、本体更新後を含めた自動復旧の唯一の入口にはできない。起動時の辞書差し替えだけで済む場合も、ゲームスクリプトやレイアウト変更を含むパッチでは再起動が必要になる。
+
+### 起動経路を変えずに読み込ませる
+
+DLLプロキシ方式の実例には [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) がある。ゲームが利用するDLLの名前でローダーを置き、そのローダーから独自処理を呼ぶ。Windowsの [DLL検索順序](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order) に依存し、既知DLLや明示パスなどの例外もあるため、任意のDLLを置くだけで動くとはいえない。
+
+この方式で起動時ヘルパーを呼ぶ設計は候補になるが、本作EXEのインポートと実際の読み込み時点の確認が必要。ローダーが動く時点でPCKが既に開かれているか、更新時に一度終了して再起動する必要があるかも検証する。追加DLLが本体更新で残る保証もない。直接起動まで同じ操作にする要件が強い場合に限って試作を検討する。
+
+ゲーム内に汎用MODローダーを追加する方法もあるが、[Godot Mod Loaderの導入手順](https://wiki.godotmodding.com/guides/integration/godot_project_setup/) はAutoloadへの組み込みを要求する。PCK内への組み込みが本体更新で消える問題は同様に残る。
+
+EXEのリネームと代理EXEへの置き換えも可能だが、Steam更新・整合性検証で入口が戻り得るため、頻繁な本体更新への対策として優先しない。
+
+### 推奨する最初の試作
+
+Steam起動オプションと専用ショートカットで同じ更新ツールを通す構成を先に試す。利用者の初回作業はツール導入と起動オプションの設定で、その後はSteamの「プレイ」だけで更新確認できることを目標にする。純粋なEXE直接起動への対応は別の要件として扱う。
+
+試作で確認するのは、既存引数の保持、Steamのプレイ中表示・オーバーレイ、本体更新後の再適用、二重起動の排他、通信失敗時の継続、対応版未公開時の表示、取得データの署名検証、適用失敗時の復旧である。未対応のゲームへ旧差分を強制適用しない。
