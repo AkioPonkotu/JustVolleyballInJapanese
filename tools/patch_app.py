@@ -82,7 +82,7 @@ def show_app():
     progress = ttk.Progressbar(panel, mode='indeterminate', style='Patch.Horizontal.TProgressbar')
     art.create_line(44, 658, 956, 658, fill='#d9d5cb')
     build_id = json.loads((package_directory() / 'manifest.json').read_text(encoding='utf-8'))['game_build_id']
-    art.create_text(44, 683, text=f'Windows / Steam Build {build_id} 専用', anchor='w',
+    art.create_text(44, 683, text=f'Windows / Steam Build {build_id} 完全対応', anchor='w',
                     font=('Yu Gothic UI', 9), fill=MUTED)
     art.create_text(955, 683, text='非公式ファンメイド  ·  オフライン用', anchor='e',
                     font=('Yu Gothic UI', 9), fill=MUTED)
@@ -113,6 +113,10 @@ def show_app():
             text = {'--install': '日本語化パッチを適用しました。',
                     '--restore': '元のゲームファイルへ戻しました。',
                     '--disable-auto-update': '自動更新だけを解除しました。日本語化データは変更していません。'}[action]
+            if action == '--install':
+                receipt = json.loads((Path(path.get()) / 'volleyball-ja-receipt.json').read_text(encoding='utf-8'))
+                if receipt.get('mode') == 'compatible':
+                    text = '互換モードで日本語化しました。変更された箇所は英語のまま表示される場合があります。'
             status.set(text)
             messagebox.showinfo('完了', text, parent=root)
 

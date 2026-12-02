@@ -49,6 +49,7 @@ class InstallTests(unittest.TestCase):
         (self.package / 'manifest.json').write_text(json.dumps({
             'original_pck_sha256': sha256(self.original),
             'original_exe_sha256': sha256(bytes(range(32))), 'key_offset': 0,
+            'compatibility_required': ['text.txt'],
             'files': [{'path': 'text.txt', 'payload': 'text.diff', 'mode': 'bsdiff',
                        'payload_sha256': sha256(payload), 'source_sha256': sha256(b'English'),
                        'result_sha256': sha256(result)}],

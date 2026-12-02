@@ -12,7 +12,7 @@ import tempfile
 import time
 import uuid
 
-from patch_game import game_not_running, installation_source, main as patch_main
+from patch_game import game_not_running, installation_source, prepare, main as patch_main
 from release_data import digest, verified_payloads
 from update_security import FEED, download, fetch_component, unpack, verify_feed, verify_runtime
 
@@ -196,7 +196,7 @@ def manual_action(game, package, action, auto=False, runtime=None):
             # Check conflicts before spending time rebuilding the PCK.
             check_owned_runtime(game, state_for(game))
             if action != '--disable-auto-update':
-                patch_main(['--game-dir', str(game), '--package', str(package), action])
+                patch_main(['--game-dir', str(game), '--package', str(package), action, '--compatible'])
             if auto and action == '--install':
                 configure_runtime(game, runtime, package, read_json(runtime / 'versions.json'))
             else:
@@ -240,23 +240,59 @@ def stage_update(game, raw, fetch=download):
     state = state_for(game)
     feed = verify_feed(raw, state.get('sequence', 0))
     patch = select_patch(game, feed)
-    if patch is None:
-        raise ValueError('このゲーム版の日本語化は対応待ちです。旧パッチを適用せずに起動します。')
+    compatible = patch is None
+    stage = game / '.jvja/staging' / uuid.uuid4().hex
+    stage.mkdir(parents=True)
+    try:
+        if compatible:
+            # Only packages referenced by the current verified feed may be reused.
+            # Try each signed candidate; an incompatible first entry must not hide
+            # another package whose initialization resources still match.
+            for candidate in feed['patches']:
+                if installed_compatible(game) and state.get('patch_manifest') == candidate['manifest_sha256']:
+                    patch = candidate
+                    break
+                package = stage / 'candidate'
+                try:
+                    data = fetch_component(candidate, fetch)
+                    unpack(data, package)
+                    if digest(package / 'manifest.json') != candidate['manifest_sha256']:
+                        raise ValueError('Patch manifest mismatch')
+                    verified_payloads(package)
+                    source, _ = installation_source(game, package, compatible=True)
+                    prepare(game, package, source, compatible=True)
+                except ValueError:
+                    shutil.rmtree(package, ignore_errors=True)
+                    continue
+                (stage / 'patch.zip').write_bytes(data)
+                shutil.rmtree(package)
+                patch = candidate
+                break
+            if patch is None:
+                raise ValueError('このゲーム版の日本語化は対応待ちです。互換適用に必要な初期化ファイルが一致しないため、変更せずに起動します。')
+        return finish_stage(game, raw, feed, patch, compatible, stage, state, fetch)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def finish_stage(game, raw, feed, patch, compatible, stage, state, fetch):
     runtime_changed = state.get('runtime_files') != feed['runtime']['files']
     patch_changed = state.get('patch_manifest') != patch['manifest_sha256'] or not installed_compatible(game)
     if not runtime_changed and not patch_changed:
         state['sequence'] = feed['sequence']
         atomic_json(game / '.jvja/state.json', state)
+        shutil.rmtree(stage)
         return None
-    stage = game / '.jvja/staging' / uuid.uuid4().hex
-    stage.mkdir(parents=True)
     (stage / 'update.json').write_bytes(raw)
     try:
         for name, component, changed in [('runtime', feed['runtime'], runtime_changed), ('patch', patch, patch_changed)]:
-            if changed:
+            if changed and not (stage / f'{name}.zip').exists():
                 data = fetch_component(component, fetch)
                 (stage / f'{name}.zip').write_bytes(data)
-        atomic_json(stage / 'plan.json', {'runtime': runtime_changed, 'patch': patch_changed})
+        atomic_json(stage / 'plan.json', {'runtime': runtime_changed, 'patch': patch_changed,
+                    'compatible': compatible, 'manifest_sha256': patch['manifest_sha256'],
+                    'exe_sha256': digest(game / 'volleyball.exe'), 'pck_sha256': digest(game / 'volleyball.pck')})
     except BaseException:
         shutil.rmtree(stage)
         raise
@@ -281,10 +317,15 @@ def wait_parent(pid, timeout=240):
 def apply_staged(game, stage):
     state = state_for(game)
     feed = verify_feed((stage / 'update.json').read_bytes(), state.get('sequence', 0))
+    plan = read_json(stage / 'plan.json')
+    if (digest(game / 'volleyball.exe') != plan['exe_sha256']
+            or digest(game / 'volleyball.pck') != plan['pck_sha256']):
+        raise ValueError('Game changed while waiting for exit')
     patch = select_patch(game, feed)
+    if plan['compatible']:
+        patch = next((p for p in feed['patches'] if p['manifest_sha256'] == plan['manifest_sha256']), None)
     if patch is None:
         raise ValueError('Game changed while waiting for exit')
-    plan = read_json(stage / 'plan.json')
     for name, component in [('runtime', feed['runtime']), ('patch', patch)]:
         if plan[name]:
             data = (stage / f'{name}.zip').read_bytes()
@@ -296,6 +337,10 @@ def apply_staged(game, stage):
     if digest(package / 'manifest.json') != patch['manifest_sha256']:
         raise ValueError('Patch manifest mismatch')
     verified_payloads(package)
+    # Recheck per-resource compatibility after the game has stopped, before any
+    # mutation, including when only the runtime is being updated.
+    source, _ = installation_source(game, package, compatible=plan['compatible'])
+    prepare(game, package, source, compatible=plan['compatible'])
     check_owned_runtime(game, state)
     if runtime:
         verify_runtime(runtime, feed['runtime'])
@@ -314,7 +359,9 @@ def apply_staged(game, stage):
                      runtime_files=feed['runtime']['files'], package=cache_package(game, package),
                      patch_manifest=patch['manifest_sha256'])
         atomic_json(game / '.jvja/state.json', state)
-    log(game, 'update-applied', versions=feed['versions'])
+    receipt = read_json(game / 'volleyball-ja-receipt.json')
+    log(game, 'update-applied', versions=feed['versions'], mode=receipt.get('mode', 'full'),
+        skipped_files=receipt.get('skipped_files', []))
 
 
 def spawn_helper(game, stage, parent, command):
@@ -399,7 +446,7 @@ def cli(argv=None):
     a = p.parse_args(argv)
     game = a.game_dir.resolve()
     if a.apply_package:
-        patch_main(['--game-dir', str(game), '--package', str(a.package), '--install'])
+        patch_main(['--game-dir', str(game), '--package', str(a.package), '--install', '--compatible'])
         return 0
     if not a.parent or a.parent <= 0:
         raise ValueError('A parent process is required')

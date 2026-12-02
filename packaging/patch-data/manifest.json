@@ -392,5 +392,12 @@
       "payload": "payload/a45272f1b4a0ddae.bin",
       "payload_sha256": "9a9193839ae545e075766723b91707701b5dd8c20f106bf773853c21843d412f"
     }
+  ],
+  "compatibility_required": [
+    "game/core/game_config.gdc",
+    "jvja/bootstrap.gd",
+    "jvja/messages.json",
+    "jvja/JVVolleyballJP-SemiBold.ttf",
+    "jvja/JVVolleyballJP-ExtraBold.ttf"
   ]
 }

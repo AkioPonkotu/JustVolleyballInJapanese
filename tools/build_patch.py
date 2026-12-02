@@ -11,6 +11,7 @@ import sys
 import bsdiff4
 from catalog import ROOT, TOKENS, load_catalogs, save
 from pck import Pack, sha256
+from patch_game import COMPATIBILITY_REQUIRED
 from package_release import package_release
 from release_data import export_snapshot
 
@@ -191,7 +192,8 @@ def main():
     }
     manifest = {'schema_version': 1, 'locale': 'ja', 'game_build_id': baseline['game_build_id'],
                 'original_pck_sha256': sha256(original), 'original_exe_sha256': sha256(exe),
-                'key_offset': 81005808, 'catalog_entries': len(entries), 'unique_messages': sum(len(group) for group in runtime_messages.values()),
+                'key_offset': 81005808, 'compatibility_required': COMPATIBILITY_REQUIRED,
+                'catalog_entries': len(entries), 'unique_messages': sum(len(group) for group in runtime_messages.values()),
                 'message_context_counts': {context or 'default': len(group) for context, group in runtime_messages.items()},
                 'guide_display_fields': guide_count, 'files': []}
     payload_dir = output / 'payload'

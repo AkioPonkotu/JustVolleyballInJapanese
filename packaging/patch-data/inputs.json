@@ -4,7 +4,7 @@
   "assets/fonts/NotoSansJP.ttf": "f4b373b226668ee33a6e54b02823dcd2d1209f17159f777421ae8c2275160369",
   "mod/bootstrap.gd": "ec47816ad27d3220c2d16cabfc4a959566ce695edd4a466acb008c4152139c3e",
   "mod/menu_layout.gd": "3a1dac8bb615edcbaa8cef45d62b4f6d5988c990ebb449167219097a295e16bf",
-  "tools/build_patch.py": "bc9e41f68e2e3e368f2a87c36d8972a8feecab549339f846393591e370b9c7f9",
+  "tools/build_patch.py": "ddccc2cf3a508211a5ecaba6b2acdc0c5312a36f6044826e33127b89c5a95d0e",
   "tools/catalog.py": "675b3260df74995db18e48571da16982d73298373186dfe8828a97f5e4ec89a2",
   "translations/ja/achievements.json": "56597c0d6b730264475aaea81a0ea0861b7a288ccf05580674902733b0f7fd3b",
   "translations/ja/character.json": "866295d7b8a18b87d7fc4745fb9392d5dacfb3fee80fc21902b40a19f62b42f5",
