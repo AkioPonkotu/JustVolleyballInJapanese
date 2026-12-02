@@ -5,7 +5,7 @@
   "entries": {
     "achievements.448fd7a31da95216": {
       "source": "From the Concrete",
-      "ja": "コンクリートから",
+      "ja": "コンクリート出身",
       "status": "draft",
       "note": ""
     },
@@ -65,7 +65,7 @@
     },
     "achievements.fb6f7c93e6bf3dfa": {
       "source": "Planned",
-      "ja": "計算どおり",
+      "ja": "計画通り",
       "status": "draft",
       "note": ""
     },
@@ -209,7 +209,7 @@
     },
     "achievements.5b766af7aa81387d": {
       "source": "A Sport Where You're Always Looking Up",
-      "ja": "いつも上を向くスポーツ",
+      "ja": "常に上を向くスポーツ",
       "status": "draft",
       "note": ""
     },
@@ -221,7 +221,7 @@
     },
     "achievements.1b88d14a591efd01": {
       "source": "Decoy",
-      "ja": "おとり",
+      "ja": "囮",
       "status": "draft",
       "note": ""
     },
@@ -257,7 +257,7 @@
     },
     "achievements.37cf5259e3c628bf": {
       "source": "Hunger",
-      "ja": "飢え",
+      "ja": "空腹",
       "status": "draft",
       "note": ""
     },
@@ -305,7 +305,7 @@
     },
     "achievements.895c9608355941d4": {
       "source": "Ball Boy",
-      "ja": "ボールボーイ",
+      "ja": "ボール拾い",
       "status": "draft",
       "note": ""
     },
@@ -761,7 +761,7 @@
     },
     "achievements.7cb9328f5075f573": {
       "source": "A Match with No Rematch",
-      "ja": "再戦のない試合",
+      "ja": "「もう一回」が無い試合",
       "status": "draft",
       "note": ""
     },
