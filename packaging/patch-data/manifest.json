@@ -5,6 +5,13 @@
   "original_pck_sha256": "e27c69c8e8aa23bb16c4d36e00f3d1626aef91b8bf1f01e72f27b027788e0700",
   "original_exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
   "key_offset": 81005808,
+  "compatibility_required": [
+    "game/core/game_config.gdc",
+    "jvja/bootstrap.gd",
+    "jvja/messages.json",
+    "jvja/JVVolleyballJP-SemiBold.ttf",
+    "jvja/JVVolleyballJP-ExtraBold.ttf"
+  ],
   "catalog_entries": 2632,
   "unique_messages": 2429,
   "message_context_counts": {
@@ -388,16 +395,9 @@
     {
       "path": "jvja/messages.json",
       "mode": "add",
-      "result_sha256": "9a9193839ae545e075766723b91707701b5dd8c20f106bf773853c21843d412f",
+      "result_sha256": "d7e8fc978240c25b9ff6f299cbcdcebc138aa832858746854b684c3884fcbfe4",
       "payload": "payload/a45272f1b4a0ddae.bin",
-      "payload_sha256": "9a9193839ae545e075766723b91707701b5dd8c20f106bf773853c21843d412f"
+      "payload_sha256": "d7e8fc978240c25b9ff6f299cbcdcebc138aa832858746854b684c3884fcbfe4"
     }
-  ],
-  "compatibility_required": [
-    "game/core/game_config.gdc",
-    "jvja/bootstrap.gd",
-    "jvja/messages.json",
-    "jvja/JVVolleyballJP-SemiBold.ttf",
-    "jvja/JVVolleyballJP-ExtraBold.ttf"
   ]
 }
