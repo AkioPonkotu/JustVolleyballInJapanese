@@ -3,7 +3,7 @@ import base64
 import hashlib
 import io
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import time
 import urllib.request
 import zipfile
@@ -37,6 +37,8 @@ def verify_feed(raw, minimum=0, public_key=PUBLIC_KEY, now=None):
     feed = json.loads(payload)
     if feed['schema'] != 1 or type(feed['sequence']) is not int or feed['sequence'] < minimum:
         raise ValueError('Unsupported or replayed update manifest')
+    if feed['versions'].get('apply_protocol') != 1:
+        raise ValueError('Unsupported update apply protocol')
     current = time.time() if now is None else now
     if feed['expires'] <= current or feed['issued'] > current + 300:
         raise ValueError('Expired or future update manifest')
@@ -66,7 +68,8 @@ def unpack(data, destination):
             name = item.filename
             path = PurePosixPath(name)
             total += item.file_size
-            if (not name or '\\' in name or ':' in name or path.is_absolute()
+            if (not name or item.orig_filename != name or '\\' in item.orig_filename or ':' in name or path.is_absolute()
+                    or PureWindowsPath(name).is_reserved()
                     or any(part in ('..', '.') or part.rstrip(' .') != part for part in name.rstrip('/').split('/'))
                     or name.lower() in seen or (item.external_attr >> 16) & 0o170000 == 0o120000
                     or total > 160 * 1024 * 1024 or len(seen) > 2048):

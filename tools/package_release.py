@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_NAME = 'JustVolleyballJA'
 
 
-def build_executable(output, package=PATCH_DATA):
+def build_executable(output, package=PATCH_DATA, runtime=None):
     if os.name != 'nt':
         raise RuntimeError('Build the Windows release on Windows')
     output.mkdir(parents=True, exist_ok=True)
@@ -36,15 +36,20 @@ def build_executable(output, package=PATCH_DATA):
             shutil.copyfile(path, target)
         shutil.copyfile(ROOT / 'README.md', embedded / 'README.md')
         collect_licenses(embedded)
+        if runtime:
+            shutil.copytree(runtime, workspace / 'auto-runtime')
+            shutil.copyfile(runtime / 'UAL-LICENSE.txt', embedded / 'licenses/UAL-LICENSE.txt')
         freeze_executable(output, workspace, embedded)
 
 
 def freeze_executable(output, build, embedded):
+    runtime_args = ['--add-data', f'{build / "auto-runtime"}:auto-runtime'] if (build / 'auto-runtime').exists() else []
     subprocess.run([
         sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--onefile',
         '--console', '--hide-console', 'hide-early', '--noupx', '--name', APP_NAME,
         '--distpath', str(build / 'dist'), '--workpath', str(build / 'build'),
         '--specpath', str(build), '--add-data', f'{embedded}:patch-data',
+        *runtime_args,
         str(ROOT / 'tools/patch_app.py'),
     ], check=True, cwd=ROOT)
     shutil.copyfile(build / 'dist' / f'{APP_NAME}.exe', output / f'{APP_NAME}.exe')
@@ -107,8 +112,9 @@ if __name__ == '__main__':
     parser.add_argument('--exe-only', action='store_true',
                         help='Build a standalone EXE using the checked-in patch data; no game files required')
     parser.add_argument('--output', type=Path, default=ROOT / 'dist/just-volleyball-ja')
+    parser.add_argument('--runtime', type=Path, help='Verified loader, bootstrap and updater to embed')
     args = parser.parse_args()
     if args.exe_only:
-        build_executable(args.output.resolve())
+        build_executable(args.output.resolve(), runtime=args.runtime.resolve() if args.runtime else None)
     else:
         package_release(args.output.resolve())

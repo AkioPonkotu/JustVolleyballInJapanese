@@ -9,6 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from patch_game import main as patch_main
+from auto_update import manual_action, state_for
 from release_data import verified_payloads
 from steam_game import find_game_directory
 from patch_ui import ActionButton, BLUE, CREAM, INK, MUTED, WHITE, YELLOW, draw_poster, rounded
@@ -18,6 +19,12 @@ def package_directory():
     if getattr(sys, 'frozen', False):
         return Path(sys._MEIPASS) / 'patch-data'
     return Path(__file__).resolve().parents[1] / 'dist/just-volleyball-ja'
+
+
+def runtime_directory():
+    if getattr(sys, 'frozen', False):
+        return Path(sys._MEIPASS) / 'auto-runtime'
+    return Path(__file__).resolve().parents[1] / 'work/auto-runtime'
 
 
 def show_app():
@@ -40,6 +47,13 @@ def show_app():
                     font=('Yu Gothic UI', 10), fill=MUTED)
     detected_game = find_game_directory()
     path = tk.StringVar(value=str(detected_game) if detected_game else '')
+    auto_update = tk.BooleanVar(value=bool(detected_game and state_for(detected_game).get('enabled')))
+    auto_check = tk.Checkbutton(panel, text='ゲーム起動時に日本語化を自動更新する', variable=auto_update,
+                                bg=CREAM, fg=INK, activebackground=CREAM,
+                                font=('Yu Gothic UI', 11), anchor='w')
+    auto_check.place(x=44, y=507, width=600, height=29)
+    if not runtime_directory().is_dir():
+        auto_check.configure(state='disabled')
     rounded(art, (44, 452, 812, 501), radius=12, fill=WHITE, outline=INK, width=2)
     entry = tk.Entry(panel, textvariable=path, font=('Yu Gothic UI', 11),
                      bg=WHITE, fg=INK, insertbackground=BLUE, relief='flat',
@@ -84,7 +98,7 @@ def show_app():
         busy = False
         progress.stop()
         progress.place_forget()
-        for control in (entry, browse_button, install, restore):
+        for control in (entry, browse_button, install, restore, auto_check):
             control.configure(state='normal')
         if error:
             status_label.configure(fg='#b6263c')
@@ -105,7 +119,8 @@ def show_app():
             messagebox.showerror('フォルダーを確認してください', 'volleyball.exe と volleyball.pck があるフォルダーを選択してください。', parent=root)
             return
         busy = True
-        for control in (entry, browse_button, install, restore):
+        enable_auto = auto_update.get()
+        for control in (entry, browse_button, install, restore, auto_check):
             control.configure(state='disabled')
         status.set('処理中です。完了するまでお待ちください…')
         status_label.configure(fg=BLUE)
@@ -115,7 +130,8 @@ def show_app():
         def worker():
             error = None
             try:
-                patch_main(['--game-dir', str(game), '--package', str(package_directory()), action])
+                manual_action(game, package_directory(), action, auto=enable_auto,
+                              runtime=runtime_directory())
             except Exception as exc:
                 error = str(exc)
             events.put((action, error))
@@ -125,12 +141,12 @@ def show_app():
 
     install = ActionButton(panel, text='日本語化を適用  →',
                            command=lambda: start('--install'), fill=YELLOW, width=256)
-    install.place(x=44, y=526)
+    install.place(x=44, y=542)
     restore = ActionButton(panel, text='元に戻す', command=lambda: start('--restore'), width=160)
-    restore.place(x=316, y=526)
+    restore.place(x=316, y=542)
     tk.Button(panel, text='ライセンス', relief='flat', bg=CREAM, fg=BLUE,
               cursor='hand2', command=lambda: os.startfile(package_directory() / 'licenses')).place(x=456, y=669)
-    art.create_text(955, 551, text='バックアップを作成して適用します。', anchor='e',
+    art.create_text(955, 567, text='チェックを外して適用すると自動更新を解除します。', anchor='e',
                     font=('Yu Gothic UI', 10), fill=MUTED)
     entry.focus_set()
 
@@ -155,7 +171,20 @@ if __name__ == '__main__':
         if '--package' not in args:
             args = ['--package', str(package_directory())] + args
         try:
-            patch_main(args)
+            if '--install' in args or '--restore' in args:
+                import argparse
+                parser = argparse.ArgumentParser()
+                parser.add_argument('--game-dir', type=Path, required=True)
+                parser.add_argument('--package', type=Path, required=True)
+                parser.add_argument('--auto-update', action='store_true')
+                group = parser.add_mutually_exclusive_group(required=True)
+                group.add_argument('--install', action='store_true')
+                group.add_argument('--restore', action='store_true')
+                parsed = parser.parse_args(args)
+                manual_action(parsed.game_dir, parsed.package, '--install' if parsed.install else '--restore',
+                              auto=parsed.auto_update, runtime=runtime_directory())
+            else:
+                patch_main(args)
         except Exception as exc:
             print(f'Patch failed: {exc}', file=sys.stderr)
             sys.exit(1)
