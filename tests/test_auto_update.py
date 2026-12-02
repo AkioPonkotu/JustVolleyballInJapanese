@@ -189,6 +189,16 @@ class UpdateTests(unittest.TestCase):
                 with updater.locked(self.game):
                     self.fail('double lock acquired')
 
+    def test_auto_update_can_be_removed_even_after_unsupported_game_update(self):
+        self.install()
+        (self.game / 'volleyball.exe').write_bytes(b'unsupported new game')
+        before = {name: (self.game / name).read_bytes() for name in ('volleyball.exe', 'volleyball.pck', 'volleyball.pck.ja-backup')}
+        updater.manual_action(self.game, self.package, '--disable-auto-update')
+        self.assertEqual({name: (self.game / name).read_bytes() for name in before}, before)
+        self.assertFalse(updater.state_for(self.game)['enabled'])
+        for path in updater.RUNTIME_PATHS.values():
+            self.assertFalse((self.game / path).exists())
+
     def test_archive_rejects_traversal_backslash_and_duplicate_names(self):
         for files in ({'../escape': b'bad'}, {'C:/evil': b'bad'}, {'x\\evil': b'bad'}, {'a': b'a', 'A': b'b'}):
             with self.subTest(files=list(files)):
@@ -208,6 +218,26 @@ class UpdateTests(unittest.TestCase):
         (self.game / '.jvja/transaction.json').write_bytes(journal)
         updater.recover(self.game)
         self.assertEqual(self.snapshot(), before)
+
+    def test_damaged_recovery_snapshot_is_rejected_before_restoring_any_file(self):
+        self.install()
+        manager = updater.transaction(self.game)
+        manager.__enter__()
+        (self.game / '.jvja/recovery/volleyball.pck').write_bytes(b'corrupt recovery')
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, 'snapshot checksum'):
+            updater.recover(self.game)
+        self.assertEqual(self.snapshot(), before)
+        self.assertTrue((self.game / '.jvja/transaction.json').exists())
+        # Repair only the simulated damage so the test context can cleanly close.
+        (self.game / '.jvja/recovery/volleyball.pck').write_bytes(before['volleyball.pck'])
+        manager.__exit__(None, None, None)
+
+    def test_helper_never_restarts_if_original_process_did_not_exit(self):
+        with patch('auto_update.wait_parent', side_effect=TimeoutError('still running')), patch('auto_update.subprocess.Popen') as start:
+            with self.assertRaises(TimeoutError):
+                updater.helper(self.game, None, 123, 'volleyball.exe')
+            start.assert_not_called()
 
 
 if __name__ == '__main__':

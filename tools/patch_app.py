@@ -98,7 +98,7 @@ def show_app():
         busy = False
         progress.stop()
         progress.place_forget()
-        for control in (entry, browse_button, install, restore, auto_check):
+        for control in (entry, browse_button, install, restore, disable_button, auto_check):
             control.configure(state='normal')
         if not runtime_directory().is_dir():
             auto_check.configure(state='disabled')
@@ -109,7 +109,9 @@ def show_app():
         else:
             auto_update.set(bool(state_for(Path(path.get())).get('enabled')))
             status_label.configure(fg=BLUE)
-            text = '日本語化パッチを適用しました。' if action == '--install' else '元のゲームファイルへ戻しました。'
+            text = {'--install': '日本語化パッチを適用しました。',
+                    '--restore': '元のゲームファイルへ戻しました。',
+                    '--disable-auto-update': '自動更新だけを解除しました。日本語化データは変更していません。'}[action]
             status.set(text)
             messagebox.showinfo('完了', text, parent=root)
 
@@ -123,7 +125,7 @@ def show_app():
             return
         busy = True
         enable_auto = auto_update.get()
-        for control in (entry, browse_button, install, restore, auto_check):
+        for control in (entry, browse_button, install, restore, disable_button, auto_check):
             control.configure(state='disabled')
         status.set('処理中です。完了するまでお待ちください…')
         status_label.configure(fg=BLUE)
@@ -147,6 +149,10 @@ def show_app():
     install.place(x=44, y=542)
     restore = ActionButton(panel, text='元に戻す', command=lambda: start('--restore'), width=160)
     restore.place(x=316, y=542)
+    disable_button = tk.Button(panel, text='自動更新だけを解除', relief='flat', bg=CREAM, fg=BLUE,
+                               cursor='hand2', font=('Yu Gothic UI', 10),
+                               command=lambda: start('--disable-auto-update'))
+    disable_button.place(x=730, y=507, width=226, height=29)
     tk.Button(panel, text='ライセンス', relief='flat', bg=CREAM, fg=BLUE,
               cursor='hand2', command=lambda: os.startfile(package_directory() / 'licenses')).place(x=456, y=669)
     art.create_text(955, 567, text='チェックを外して適用すると自動更新を解除します。', anchor='e',
@@ -174,7 +180,7 @@ if __name__ == '__main__':
         if '--package' not in args:
             args = ['--package', str(package_directory())] + args
         try:
-            if '--install' in args or '--restore' in args:
+            if any(flag in args for flag in ('--install', '--restore', '--disable-auto-update')):
                 import argparse
                 parser = argparse.ArgumentParser()
                 parser.add_argument('--game-dir', type=Path, required=True)
@@ -183,8 +189,10 @@ if __name__ == '__main__':
                 group = parser.add_mutually_exclusive_group(required=True)
                 group.add_argument('--install', action='store_true')
                 group.add_argument('--restore', action='store_true')
+                group.add_argument('--disable-auto-update', action='store_true')
                 parsed = parser.parse_args(args)
-                manual_action(parsed.game_dir, parsed.package, '--install' if parsed.install else '--restore',
+                action = '--install' if parsed.install else '--restore' if parsed.restore else '--disable-auto-update'
+                manual_action(parsed.game_dir, parsed.package, action,
                               auto=parsed.auto_update, runtime=runtime_directory())
             else:
                 patch_main(args)

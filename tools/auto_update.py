@@ -195,7 +195,8 @@ def manual_action(game, package, action, auto=False, runtime=None):
                 raise ValueError('自動更新用ファイルがありません。最新の配布EXEを使用してください。')
             # Check conflicts before spending time rebuilding the PCK.
             check_owned_runtime(game, state_for(game))
-            patch_main(['--game-dir', str(game), '--package', str(package), action])
+            if action != '--disable-auto-update':
+                patch_main(['--game-dir', str(game), '--package', str(package), action])
             if auto and action == '--install':
                 configure_runtime(game, runtime, package, read_json(runtime / 'versions.json'))
             else:
