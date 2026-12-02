@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "translation_version": "1.0.5.3",
+  "catalog_entries": 2642,
+  "runtime_callout_dictionary_entries": 12,
+  "quick_setting": "速攻！",
+  "standalone_exe_verify_package": true,
+  "standalone_exe_install_and_reinstall": true,
+  "all_payload_result_hashes_verified": true,
+  "restore_original_byte_for_byte": true,
+  "japanese_path_without_python_on_path": true,
+  "missing_japanese_font_codepoints": 0,
+  "installed_game_modified": false,
+  "installer_sha256": "8e8ce4a881d75179f8157ee21bbe436cb6bc29061a3d9bf09bebb1a47671faa8",
+  "unit_tests": {
+    "passed": 51,
+    "failed": 0
+  }
+}
