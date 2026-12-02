@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "box_name": true,
+    "composed_rarity": true,
+    "current_quick_pick_choice_preserved": true,
+    "guide_keys": true,
+    "history_badge_format": true,
+    "history_page": true,
+    "history_time": true,
+    "legacy_level_preference_preserved": true,
+    "legacy_quick_pick_migration": true,
+    "locale": true,
+    "odds_format": true,
+    "open_all_format": true,
+    "open_button_translation": true,
+    "open_retains_gameplay": true,
+    "opened_translation": true,
+    "quick_chat": true,
+    "quick_pick_revision_saved": true,
+    "reward_format": true,
+    "winter_accessory": true,
+    "winter_effect": true,
+    "winter_title": true
+  },
+  "passed": true,
+  "source_pck_sha256": "a01e3eab6912db8084b12a7024acf8ae2386aa92d7004d7533c66efb67665f0d",
+  "exit_code": 0,
+  "runtime_errors": 0
+}

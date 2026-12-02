@@ -4,6 +4,22 @@ extends Control
 var checks: Dictionary = {}
 
 func _ready() -> void:
+	# This probe uses a custom user directory; exercise the official hotfix migration.
+	GameConfig.flush_saves()
+	var settings_path: String = GameConfig._settings_path
+	var saved_settings: Variant = AppData.read_json(settings_path)
+	AppData.write_safely(settings_path, JSON.stringify({"game": {"quick_prefer_short": false}}))
+	GameConfig._load_settings()
+	checks["legacy_quick_pick_migration"] = GameConfig.quick_prefer_short
+	checks["legacy_level_preference_preserved"] = GameConfig.quick_level_strict
+	GameConfig.quick_prefer_short = false
+	GameConfig._save_settings()
+	var migrated: Dictionary = AppData.read_json(settings_path)
+	checks["quick_pick_revision_saved"] = int(migrated.game.quick_pick_rev) == 1
+	GameConfig._load_settings()
+	checks["current_quick_pick_choice_preserved"] = not GameConfig.quick_prefer_short
+	if saved_settings is Dictionary:
+		AppData.write_safely(settings_path, JSON.stringify(saved_settings))
 	Gifts.saving = false
 	Gifts.seed_override = 105
 	var p := SavedProfile.new()

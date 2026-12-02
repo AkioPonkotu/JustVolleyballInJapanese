@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "locale": "ja",
-  "game_build_id": "27074217",
-  "original_pck_sha256": "ac8890236e4032deec40e0995a7b2e8a0e9a5c3e76f4781f0b164525f677d34e",
+  "game_build_id": "27080244",
+  "original_pck_sha256": "e27c69c8e8aa23bb16c4d36e00f3d1626aef91b8bf1f01e72f27b027788e0700",
   "original_exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
   "catalog_entries": 2632,
   "unique_messages": 2429,
@@ -79,10 +79,10 @@
     {
       "path": "game/core/game_config.gdc",
       "mode": "bsdiff",
-      "result_sha256": "5e71327320542fb24ef9a77a699e4f69fca6d3eb9660331b55a9db2886199db9",
-      "source_sha256": "5d0ebbdc381244ef1d4dea967b3aa3618bc66855b1d04a78de3fcb06fa7aed35",
+      "result_sha256": "2390f2aa208c1b31d706d2b958349f54c75aa11450744fcacc92340503552366",
+      "source_sha256": "53fb8b6e8797b8aec0094bc635ca46d9b232202ac7a228688e0f354c9a69eb6b",
       "payload": "payload/2340d21339cea696.bsdiff",
-      "payload_sha256": "501d79e2468a3e021cb4fc1a009de63a05e5eeb40507f9fae026674914bc3603"
+      "payload_sha256": "4496617dcbd9e97d5c7330d6c3a9d4c14fa64224867d1fa77eb9e66aeea05966"
     },
     {
       "path": "game/core/gifts.gdc",
