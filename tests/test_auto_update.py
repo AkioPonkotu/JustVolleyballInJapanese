@@ -2,6 +2,7 @@ import base64
 import copy
 import io
 import json
+import shutil
 from pathlib import Path
 import sys
 import time
@@ -200,6 +201,9 @@ class UpdateTests(unittest.TestCase):
         # Simulate abrupt termination leaving the already flushed journal behind.
         with updater.transaction(self.game):
             journal = (self.game / '.jvja/transaction.json').read_bytes()
+            saved = self.fixture.root / 'interrupted-recovery'
+            shutil.copytree(self.game / '.jvja/recovery', saved)
+        shutil.copytree(saved, self.game / '.jvja/recovery')
         (self.game / 'volleyball.pck').write_bytes(b'interrupted')
         (self.game / '.jvja/transaction.json').write_bytes(journal)
         updater.recover(self.game)

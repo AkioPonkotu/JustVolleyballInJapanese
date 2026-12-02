@@ -13,7 +13,7 @@ def build(output, zig=None):
         command = [str(zig), 'cc', '-target', 'x86_64-windows-gnu', '-shared', '-O2',
                    '-o', str(target), str(source), '-luser32']
     else:
-        command = ['cl', '/nologo', '/LD', '/O2', '/W4', str(source),
+        command = ['cl', '/nologo', '/LD', '/MT', '/O2', '/W4', str(source),
                    '/link', '/OUT:' + str(target)]
     subprocess.run(command, check=True, cwd=output)
     return target

@@ -1,0 +1,34 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 10.342999999999847,
+  "dll_invoked_updater": true,
+  "game_errors": 0,
+  "versions": {
+    "bootstrap": "1.0.0",
+    "loader": "10.1.0",
+    "engine": "1.0.0",
+    "helper": "1.0.0",
+    "translation": "1.0.5.1",
+    "apply_protocol": 1
+  },
+  "loader_sha256": "0149cbc663689fbe3c0c624dd4b618b23beefaa33806d116333e533d3336066b",
+  "update_log": [
+    {
+      "time": 1796175147.5016592,
+      "event": "manual-action",
+      "action": "--install",
+      "auto": true
+    },
+    {
+      "time": 1796175148.6365612,
+      "event": "launch-check",
+      "parent": 12604
+    },
+    {
+      "time": 1796175150.2878354,
+      "event": "update-skipped",
+      "reason": "HTTP Error 404: Not Found",
+      "installed_compatible": true
+    }
+  ]
+}

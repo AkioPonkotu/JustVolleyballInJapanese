@@ -99,11 +99,17 @@ def recover(game):
         return
     game_not_running()
     entries = read_json(journal)['entries']
-    for name, existed in entries.items():
+    # Validate every snapshot before restoring any file; a damaged recovery copy
+    # must leave the journal intact for diagnosis instead of partially restoring.
+    for name, expected in entries.items():
         if name not in BASE_PATHS and not name.startswith(('volleyball.pck.ja-backup.previous-', 'volleyball-ja-receipt.json.previous-')):
             raise ValueError('Invalid recovery path')
+        safe_target(game, name)
+        if expected and digest(game / '.jvja/recovery' / name) != expected:
+            raise ValueError('Recovery snapshot checksum mismatch')
+    for name, expected in entries.items():
         target = safe_target(game, name)
-        if existed:
+        if expected:
             atomic_copy(game / '.jvja/recovery' / name, target)
         else:
             target.unlink(missing_ok=True)
@@ -127,7 +133,7 @@ def transaction(game):
     entries = {}
     for name in names:
         path = safe_target(game, name)
-        entries[name] = path.is_file()
+        entries[name] = digest(path) if path.is_file() else None
         if entries[name]:
             target = directory / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -165,7 +171,7 @@ def configure_runtime(game, runtime, package, metadata, sequence=0):
     files = {name: digest(runtime / name) for name in RUNTIME_PATHS}
     for name, relative in RUNTIME_PATHS.items():
         atomic_copy(runtime / name, safe_target(game, relative))
-    state.update(enabled=True, versions=metadata, sequence=sequence, runtime_files=files,
+    state.update(enabled=True, versions=metadata, sequence=max(sequence, state.get('sequence', 0)), runtime_files=files,
                  package=cache_package(game, package), patch_manifest=digest(package / 'manifest.json'))
     atomic_json(game / '.jvja/state.json', state)
 
@@ -331,6 +337,8 @@ def on_launch(game, parent, command):
             if (game / '.jvja/transaction.json').exists():
                 spawn_helper(game, None, parent, command)
                 return 42
+            for name in ('staging', 'helpers'):
+                shutil.rmtree(game / '.jvja' / name, ignore_errors=True)
             state = state_for(game)
             if not state.get('enabled'):
                 return 0

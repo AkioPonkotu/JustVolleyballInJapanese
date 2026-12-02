@@ -100,11 +100,14 @@ def show_app():
         progress.place_forget()
         for control in (entry, browse_button, install, restore, auto_check):
             control.configure(state='normal')
+        if not runtime_directory().is_dir():
+            auto_check.configure(state='disabled')
         if error:
             status_label.configure(fg='#b6263c')
             status.set('処理を完了できませんでした。詳細を確認してください。')
             messagebox.showerror('処理に失敗しました', error, parent=root)
         else:
+            auto_update.set(bool(state_for(Path(path.get())).get('enabled')))
             status_label.configure(fg=BLUE)
             text = '日本語化パッチを適用しました。' if action == '--install' else '元のゲームファイルへ戻しました。'
             status.set(text)

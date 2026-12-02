@@ -36,6 +36,11 @@ jobs:
       - name: Install build dependencies
         run: python -m pip install -r requirements-build.txt
 
+      - name: Set up MSVC for the x64 ASI bootstrap
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
       - name: Validate translations
         run: python tools/catalog.py validate
 
@@ -45,8 +50,13 @@ jobs:
       - name: Verify checked-in patch data
         run: python tools/release_data.py
 
-      - name: Build standalone EXE with embedded patch data
-        run: python tools/package_release.py --exe-only --output dist/ci
+      - name: Build separate runtime and translation, and sign update manifest
+        env:
+          JVJA_SIGNING_KEY: ${{ secrets.JVJA_SIGNING_KEY }}
+        run: python tools/package_updates.py --runtime work/auto-runtime --output dist/ci --tag build-${{ github.run_number }}-${{ github.run_attempt }}
+
+      - name: Build standalone installer with optional auto-update runtime
+        run: python tools/package_release.py --exe-only --output dist/ci --runtime work/auto-runtime
 
       - name: Smoke test EXE
         run: |
@@ -57,7 +67,11 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: JustVolleyballJA-windows-x64-${{ github.sha }}
-          path: dist/ci/JustVolleyballJA.exe
+          path: |
+            dist/ci/JustVolleyballJA.exe
+            dist/ci/update.json
+            dist/ci/runtime.zip
+            dist/ci/translation.zip
           if-no-files-found: error
           retention-days: 30
 
@@ -69,5 +83,5 @@ jobs:
           RELEASE_TAG: build-${{ github.run_number }}-${{ github.run_attempt }}
           RELEASE_COMMIT: ${{ github.sha }}
         run: |
-          gh release create $env:RELEASE_TAG ./dist/ci/JustVolleyballJA.exe --target $env:RELEASE_COMMIT --title "just volleyball 日本語化パッチ ($env:RELEASE_TAG)" --latest
+          gh release create $env:RELEASE_TAG ./dist/ci/JustVolleyballJA.exe ./dist/ci/update.json ./dist/ci/runtime.zip ./dist/ci/translation.zip --target $env:RELEASE_COMMIT --title "just volleyball 日本語化パッチ ($env:RELEASE_TAG)" --notes-file packaging/RELEASE-NOTES.md --latest
           if ($LASTEXITCODE -ne 0) { throw 'GitHub Release publication failed' }
