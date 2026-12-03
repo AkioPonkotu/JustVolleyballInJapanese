@@ -4,6 +4,8 @@ extends Control
 var checks: Dictionary = {}
 
 func _ready() -> void:
+	checks["game_version_1_0_6"] = GameConfig.VERSION == "1.0.6"
+	checks["network_protocol_84"] = Net.PROTO == 84
 	# This probe uses a custom user directory; exercise the official hotfix migration.
 	GameConfig.flush_saves()
 	var settings_path: String = GameConfig._settings_path

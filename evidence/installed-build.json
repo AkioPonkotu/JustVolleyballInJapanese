@@ -23,10 +23,10 @@
     },
     {
       "name": "volleyball.pck",
-      "bytes": 205778428,
-      "sha256": "E27C69C8E8AA23BB16C4D36E00F3D1626AEF91B8BF1F01E72F27B027788E0700"
+      "bytes": 205776716,
+      "sha256": "DFF0836B1EC3AEE88E47F7DD2E15939060F5ABDA15F70F7BF143513FA8E0B1B7"
     }
   ],
-  "game_build_id": "27080244",
-  "game_version": "1.0.5"
+  "game_build_id": "27107395",
+  "game_version": "1.0.6"
 }

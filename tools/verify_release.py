@@ -71,7 +71,10 @@ def main():
                                 capture_output=True, timeout=180)
         assert result.returncode == 0, result.stderr
         (package / 'manifest.json').unlink()
-        (scratch / 'volleyball.exe').write_bytes(exe + b'updated')
+        # Compatible EXE-only updates are supported; an invalid decryption key is not.
+        incompatible_exe = bytearray(exe)
+        incompatible_exe[manifest['key_offset']] ^= 1
+        (scratch / 'volleyball.exe').write_bytes(incompatible_exe)
         run('--install', succeeds=False)
         assert not (scratch / 'volleyball.pck.ja-backup').exists()
         assert (scratch / 'volleyball.pck').read_bytes() == original
@@ -110,7 +113,7 @@ def main():
         assert sha256((scratch / 'volleyball.pck.ja-backup').read_bytes()) == sha256(original)
         state = json.loads((scratch / 'volleyball-ja-receipt.json').read_text(encoding='utf-8'))
         assert state['patched_sha256'] == sha256(data)
-        # Tampered PCK and an updated EXE must fail without losing the backup.
+        # Tampered PCK and an incompatible EXE must fail without losing the backup.
         altered = bytearray(data)
         altered[-1] ^= 1
         (scratch / 'volleyball.pck').write_bytes(altered)
@@ -119,7 +122,10 @@ def main():
         assert (scratch / 'volleyball.pck').read_bytes() == altered
         assert (scratch / 'volleyball.pck.ja-backup').read_bytes() == original
         (scratch / 'volleyball.pck').write_bytes(data)
-        (scratch / 'volleyball.exe').write_bytes(exe + b'updated')
+        # Compatible EXE-only updates are supported; an invalid decryption key is not.
+        incompatible_exe = bytearray(exe)
+        incompatible_exe[manifest['key_offset']] ^= 1
+        (scratch / 'volleyball.exe').write_bytes(incompatible_exe)
         run('--install', succeeds=False)
         run('--restore', succeeds=False)
         assert (scratch / 'volleyball.pck').read_bytes() == data

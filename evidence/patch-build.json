@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "locale": "ja",
-  "game_build_id": "27080244",
-  "original_pck_sha256": "e27c69c8e8aa23bb16c4d36e00f3d1626aef91b8bf1f01e72f27b027788e0700",
+  "game_build_id": "27107395",
+  "original_pck_sha256": "dff0836b1ec3aee88e47f7dd2e15939060f5abda15f70f7bf143513fa8e0b1b7",
   "original_exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
   "compatibility_required": [
     "game/core/game_config.gdc",
@@ -86,10 +86,10 @@
     {
       "path": "game/core/game_config.gdc",
       "mode": "bsdiff",
-      "result_sha256": "2390f2aa208c1b31d706d2b958349f54c75aa11450744fcacc92340503552366",
-      "source_sha256": "53fb8b6e8797b8aec0094bc635ca46d9b232202ac7a228688e0f354c9a69eb6b",
+      "result_sha256": "d556007eb0bdad10a30c2ccf26f5d64ed0d54e03218b887999d6a8a91a30ae3c",
+      "source_sha256": "3cacb5dbaf37a0e1d8b72fd1c97ebf6e0b2e31ab535c823336e1f0a9f59d8f05",
       "payload": "payload/2340d21339cea696.bsdiff",
-      "payload_sha256": "4496617dcbd9e97d5c7330d6c3a9d4c14fa64224867d1fa77eb9e66aeea05966"
+      "payload_sha256": "f5cae719fa280f836cc63c28e044ac3a1e2aacb2bf7dd8b74d606dd20823563b"
     },
     {
       "path": "game/core/gifts.gdc",
@@ -142,10 +142,10 @@
     {
       "path": "game/net/net.gdc",
       "mode": "bsdiff",
-      "result_sha256": "36a4e3a5706b4a11664938cfe4706e7123fc4a4104b9e8da7afa61378733e650",
-      "source_sha256": "6f3bbbdba129cc73479d6d8e7976222a73798ee3bfd361994eeec9d9acba5a4b",
+      "result_sha256": "3231261037828d9c48b1e3f00b63af03114e0bc96ade44df2e5da24bedc9eb2b",
+      "source_sha256": "042d3803cc6d9a6a70ec7e75219ffd0dc9eb726da4c276d986d9c4bc5dbd62cb",
       "payload": "payload/8dfa13644120157f.bsdiff",
-      "payload_sha256": "8ef5ec552e5fcc2bbce4051c78b3a4bd1e9f0d24a22ddc5d8917ef259f3b05f8"
+      "payload_sha256": "fb7d85024ecea48cdef3a230d69c5ff89973b4f0e343d8ee1d43da8bc1667fca"
     },
     {
       "path": "game/net/ranked.gdc",
@@ -270,10 +270,10 @@
     {
       "path": "game/ui/menu.gdc",
       "mode": "bsdiff",
-      "result_sha256": "0fb61494e39577980544ab40ef2401d24f8a6fa9a41ce25d2a36179137cc3b37",
-      "source_sha256": "c8d66662d9ff74efbd81570f586ed251e2eff3441754991da2434a58fc9a66c1",
+      "result_sha256": "20a444a9a34f79c1fc109ee2182456cd2f5feabe83b3473b90fe46fafcb16972",
+      "source_sha256": "62545d7eb764894cb0e86e490c7345130bf0e80ff7d941a576de7aff932780ec",
       "payload": "payload/8f67768eb20ca76f.bsdiff",
-      "payload_sha256": "04587537fb650581fce60a5818bf6849b43d16070247a93c961535217ad8b076"
+      "payload_sha256": "a3c33d9f24be58b968112db5c506183b8c98b86e1c5659b59d5306da9b3474a4"
     },
     {
       "path": "game/ui/pause_menu.gdc",
