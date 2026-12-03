@@ -1,13 +1,13 @@
 {
-  "build_id": "27080244",
-  "catalog_entries": 2632,
-  "runtime_messages": 2429,
+  "build_id": "27107395",
+  "catalog_entries": 2642,
+  "runtime_messages": 2439,
   "message_context_counts": {
-    "default": 1858,
+    "default": 1868,
     "titles": 571
   },
   "guide_display_fields": 203,
-  "required_japanese_codepoints": 998,
+  "required_japanese_codepoints": 993,
   "missing_font_codepoints": [],
   "install_restore_roundtrip": "passed; original PCK restored byte for byte in disposable directory",
   "release_exe_without_python_uv_on_path": "passed",
@@ -23,5 +23,5 @@
   "unchanged_original_resource_entries": 14077,
   "changed_resource_hashes": "all verified",
   "installed_game_modified": false,
-  "release_exe_sha256": "311b099a67583619995d8325d1143bcfabd70334152efb4828fadfc68b999654"
+  "release_exe_sha256": "d11fa7e3153bfd66e4cb296f352cd8ceebe026bdfe69339059d9e30c85a8bf1d"
 }
