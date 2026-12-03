@@ -7,12 +7,27 @@ import subprocess
 
 import bsdiff4
 from pck import Pack, sha256
+from project_config import set_string
 
 
 # Legacy signed packages predate explicit compatibility metadata.
 COMPATIBILITY_REQUIRED = ['game/core/game_config.gdc', 'jvja/bootstrap.gd',
                           'jvja/messages.json', 'jvja/JVVolleyballJP-SemiBold.ttf',
                           'jvja/JVVolleyballJP-ExtraBold.ttf']
+
+
+def independent_bootstrap(pack, replacements):
+    """Run verified translation initialization after the game's own autoloads."""
+    script = 'jvja/compatibility_init.gd'
+    if script in pack.entries or 'project.binary' in replacements:
+        raise ValueError('Translation initialization resource conflict')
+    config = pack.read('project.binary')
+    if b'autoload/JVJACompatibility' in config:
+        raise ValueError('Translation autoload already exists')
+    replacements['project.binary'] = set_string(
+        config, 'autoload/JVJACompatibility', '*res://' + script)
+    replacements[script] = (b'extends Node\n\nfunc _ready() -> void:\n'
+                            b'\tload("res://jvja/bootstrap.gd").install()\n')
 
 
 def game_not_running():
@@ -65,6 +80,15 @@ def prepare(game, package, original_path=None, compatible=False):
         replacements[item['path']] = contents
     if not exact:
         required = manifest.get('compatibility_required', COMPATIBILITY_REQUIRED)
+        # Updated GameConfig must stay intact (version, settings migration, APIs).
+        # Only replace its initialization role; all signed bootstrap assets remain
+        # mandatory, and changed game scripts still follow per-resource checks.
+        config = 'game/core/game_config.gdc'
+        if config in required and config not in replacements:
+            assets = set(COMPATIBILITY_REQUIRED) - {config}
+            if assets.issubset(replacements):
+                independent_bootstrap(pack, replacements)
+                required = [path for path in required if path != config]
         if not required or any(path not in replacements for path in required):
             raise ValueError('翻訳の初期化に必要なファイルが変更されています。このゲーム版の日本語化は対応待ちです。')
     return manifest, pack, replacements

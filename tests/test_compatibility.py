@@ -1,6 +1,7 @@
 """Unknown builds keep updated resources while translating matching resources."""
 import contextlib
 import io
+import struct
 from unittest.mock import patch
 import unittest
 
@@ -10,7 +11,8 @@ import test_auto_update
 import test_patch
 from pck import Pack, sha256
 import auto_update as updater
-from patch_game import main as patch_main
+from patch_game import main as patch_main, COMPATIBILITY_REQUIRED
+from project_config import set_string
 
 
 class CompatibilityTests(unittest.TestCase):
@@ -125,6 +127,62 @@ class CompatibilityTests(unittest.TestCase):
         self.replace_original({'foreign.txt': b'new game resource'})
         with self.assertRaisesRegex(ValueError, 'already exists'):
             self.install()
+
+    def bootstrap_package(self):
+        config = set_string(b'ECFG' + struct.pack('<I', 0), 'application/config/name', 'fixture')
+        self.replace_original({'project.binary': config, 'game/core/game_config.gdc': b'new game config'})
+        manifest = updater.read_json(self.package / 'manifest.json')
+        manifest['compatibility_required'] = COMPATIBILITY_REQUIRED
+        for index, path in enumerate(COMPATIBILITY_REQUIRED):
+            payload = b'asset'
+            item = {'path': path, 'mode': 'add'}
+            if path.endswith('game_config.gdc'):
+                payload = bsdiff4.diff(b'old game config', b'old patched config')
+                item.update(mode='bsdiff', source_sha256=sha256(b'old game config'))
+            name = f'bootstrap-{index}.bin'
+            (self.package / name).write_bytes(payload)
+            item.update(payload=name, payload_sha256=sha256(payload),
+                        result_sha256=sha256(b'old patched config' if item['mode'] == 'bsdiff' else payload))
+            manifest['files'].append(item)
+        updater.atomic_json(self.package / 'manifest.json', manifest)
+        return config
+
+    def test_changed_game_config_uses_independent_bootstrap_and_preserves_settings(self):
+        config = self.bootstrap_package()
+        self.replace_original({'optional.txt': b'new English'})
+        original = self.live.read_bytes()
+        self.install()
+        pack = Pack(self.live.read_bytes(), self.key)
+        self.assertEqual(pack.read('text.txt'), '日本語'.encode())
+        self.assertEqual(pack.read('optional.txt'), b'new English')
+        self.assertEqual(pack.read('game/core/game_config.gdc'), b'new game config')
+        self.assertIn(b'autoload/JVJACompatibility', pack.read('project.binary'))
+        self.assertIn(config[8:], pack.read('project.binary'))
+        self.assertIn(b'bootstrap.gd', pack.read('jvja/compatibility_init.gd'))
+        self.assertIn('game/core/game_config.gdc', self.receipt()['skipped_files'])
+        self.install()
+        patch_main(['--game-dir', str(self.game), '--restore'])
+        self.assertEqual(self.live.read_bytes(), original)
+
+    def test_independent_bootstrap_requires_all_verified_assets(self):
+        self.bootstrap_package()
+        manifest = updater.read_json(self.package / 'manifest.json')
+        manifest['files'] = [item for item in manifest['files'] if item['path'] != 'jvja/messages.json']
+        updater.atomic_json(self.package / 'manifest.json', manifest)
+        with self.assertRaisesRegex(ValueError, '初期化'):
+            self.install()
+
+    def test_independent_bootstrap_conflicts_and_unknown_config_fail_before_write(self):
+        self.bootstrap_package()
+        for replacement in ({'project.binary': b'unknown format'},
+                            {'jvja/compatibility_init.gd': b'foreign mod'}):
+            with self.subTest(replacement=replacement):
+                self.replace_original(replacement)
+                before = self.live.read_bytes()
+                with self.assertRaises(ValueError):
+                    self.install()
+                self.assertEqual(self.live.read_bytes(), before)
+                self.assertFalse((self.game / 'volleyball.pck.ja-backup').exists())
 
 
 class AutomaticCompatibilityTests(unittest.TestCase):
