@@ -37,7 +37,3 @@ def set_string(data, name, value):
     text = value.encode('utf-8')
     variant = struct.pack('<II', 4, len(text)) + text + bytes((-len(text)) % 4)
     return _set_variant(data, name, variant)
-
-
-def set_bool(data, name, value):
-    return _set_variant(data, name, struct.pack('<II', 1, int(value)))
