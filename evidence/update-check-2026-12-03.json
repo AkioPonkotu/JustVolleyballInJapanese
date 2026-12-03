@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-03T14:46:02.864940+09:00",
+  "installed_build_id": "27107395",
+  "patch_target_build_id": "27080244",
+  "public_branch": {
+    "buildid": "27107395",
+    "timebuildupdated": "1796275491",
+    "timeupdated": "1796275550"
+  },
+  "public_updated_jst": "2026-12-03T14:25:50+09:00",
+  "public_depot": {
+    "download": "232839424",
+    "gid": "6824980220000643531",
+    "size": "291399652"
+  },
+  "installed_depot_manifest": "6824980220000643531",
+  "recent_announcements": [
+    {
+      "title": "1.0.6",
+      "date_jst": "2026-12-03T14:26:57+09:00",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567571587",
+      "contents": "\nmore matchmaking tweaks, changed some stuff behind the scenes that might've been causing players to not be able to find a match\n\nremoved the avoid parties option from solo queue until i can verify where most of the issues are coming from fully"
+    },
+    {
+      "title": "1.0.5 Update Log",
+      "date_jst": "2026-12-02T09:09:45+09:00",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567566355",
+      "contents": "[h1] [i][b]1.0.5 - holidays update[/b][/i][/h1][p]this update is required to continue playing online (v1.0.5)[/p][h2][b]*christmas event[/b][/h2][p]new christmas event! matches you play earns you a gift you can open,  you can get up to 5 a day🎁 , nothing is exclusive to this event, it's simply here as an extra goodie [/p][p][/p][h2][b]*maps[/b][/h2][p]- new map, \"crow gym\"[/p][p]- new variation for grass court, \"snow\"[/p][p][/p][h2][b]*cosmetics[/b][/h2][p]- added new hats and accessories, new titles and titles effects[/p][p]- added the ability to mismatch socks[/p][p][/p][h2][b]*online[/b][/h2][p][b]**quickplay / matchmaking**[/b][/p][p]- fixed an issue where migrations wouldn't retain certain match information[/p][p]- made some adjustments to prevent inaccurate ping calculations when creating a match[/p][p]- added the option to avoid parties while solo queueing[/p][p]- made some fixes to the priority settings overlapping each other[/p][p][/p][h2][b]*game[/b][/h2][p][b]**general gameplay**[/b][/p][p]- you can now dump straight off a jump again if you were already holding forward, and customize how long you need to be holding W in the air for that set to turn into a dump, when trying to fix this last patch i ended up messing up dumps a little bit, sorry[/p][p]- you can no longer \"set\" during a serve[/p][p][b]**misc**[/b][/p][p]- added new voice lines, \"Bring it!\" and \"Get back!\"[/p][p]- increased the profile level cap [/p][h2][b]optimizations[/b][/h2][p]- fixed various crash issues[/p][p][/p][p][/p][p]unrelated,[/p][p]improved steam deck support (had some boxes checked in steamworks that i shouldn't have and forgot since launch, oops)[/p][p]still aware of various bugs of a variety of different things, please remember that i am one person. i am also going to be handling reports this week/weekend[/p][p] in relation to levels, i have also been helping people restore progress who played in the demo and lost it via playing on a new computer before steam cloud as integrated[/p][p]ranked still in dev, but im noticing quick match improvements are helping, so i think getting that working the best is going to come before ranked, even if it means it has to come later than preferred[/p][p]dedicated servers, probably not happening, while i agree it would be better for connection, i don't want to put the game in a situation one day where servers aren't able to stay up for whatever reason, which would result in a termination of service,  keeping it this way ensures the game can stay functional forever[/p][p]if you do find yourself playing in higher ping then you prefer, it's not impossible to navigate, that's why you can queue sets, and hold down the receive button, please don't try to perfectly time inputs when your ping is high[/p]"
+    },
+    {
+      "title": "1.0.4.3",
+      "date_jst": "2026-11-26T11:31:06+09:00",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852983692",
+      "contents": "1.0.4.3 \n\nfixed various issues with parties disbanding  while looking for queue and disbanding when exiting matches when previously in a party, still looking into more cases but this should resolve some things for now quickly\n\nalso, the achievement for playing with me is only a profile achievement, i forgot to remove it from showing in the \"steam\" category, i resolved that in a minipatch earlier today but didnt make a post for it"
+    }
+  ],
+  "sources": {
+    "public_build": "https://api.steamcmd.net/v1/info/5037200",
+    "official_news": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=5037200&count=3&maxlength=0"
+  },
+  "hashes": {
+    "volleyball.exe": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
+    "volleyball.pck": "dff0836b1ec3aee88e47f7dd2e15939060f5abda15f70f7bf143513fa8e0b1b7",
+    "volleyball.pck.ja-backup": "e27c69c8e8aa23bb16c4d36e00f3d1626aef91b8bf1f01e72f27b027788e0700"
+  },
+  "same_files_as_earlier_investigation": true,
+  "installed_pck_matches_receipt": false,
+  "resources": {
+    "old_count": 14120,
+    "new_count": 14120,
+    "changed": [
+      "game/core/game_config.gdc",
+      "game/net/net.gdc",
+      "game/net/quick_play.gdc",
+      "game/ui/menu.gdc"
+    ],
+    "added": [],
+    "removed": [],
+    "jvja_count": 0
+  },
+  "affected_patch_resources": [
+    "game/core/game_config.gdc",
+    "game/net/net.gdc",
+    "game/ui/menu.gdc"
+  ],
+  "package_payload_count": 48,
+  "payloads_and_source_snapshot_valid": true,
+  "earlier_bootstrap_validation": {
+    "evidence": "evidence/update-bootstrap-validation.json",
+    "passed": true,
+    "scope": "Prior isolated-copy partial translation test; not installed on the actual game"
+  },
+  "patch_update_required": true,
+  "conclusion": "1.0.6 build 27107395 is installed and public. Existing repository fallback initialization fix is tested on an isolated copy. Full support still requires rebasing game_config, net, menu and regenerating payloads/metadata without reverting VERSION 1.0.6 or PROTO 84. Actual Steam folder remains unpatched. No additional update beyond the build investigated earlier today.",
+  "repository_head": "da72c041a1ce279bfb8796985e592c886445adfc",
+  "game_files_modified": false,
+  "runtime_launched": false
+}
