@@ -194,6 +194,114 @@
       "ja": "[b]ランクモードへようこそ！[/b]\n\n[b]1. ランク戦は試験運用中です[/b]\nランクモードは新しい機能で、継続的に調整されます。適切で公平な対戦のため、マッチング、ポイント、ランク、ルール、ステージ、ペナルティは今後も変更されます。その一環として、ランクやポイントが修正・リセットされる場合があります。\n\n[b]2. ランクとリセット[/b]\nモード（2対2、4対4）ごと、プレイヤーのプロフィールごとにランクがあります。毎月1日の米国東部時間午前0時にリセットされ、その30分前にランク戦の受付を終了します。\n\n[b]3. 勝利を目指し、公平にプレイしましょう[/b]\nチート、マクロ、ゲームファイルの改変、不具合の悪用、故意の敗北、勝敗の取引、他のプレイヤーのランク上げは禁止です。ランク戦は自動的に検査されます。ランク戦での不正行為は、ランク戦だけでなくゲーム全体からの永久追放となります。\n\n[b]4. 試合を最後までプレイしましょう[/b]\nランク戦を途中で抜けると敗北扱いとなり、追加でポイントを失います。再び対戦を検索できるまで、アカウントにペナルティが適用されます。\n\n[b]5. 結果が記録されない試合[/b]\nプレイヤーが読み込みを完了しない場合や、両チームが異なる結果を報告した場合など、試合が中止されたり、結果が記録されなかったりすることがあります。接続品質は参加者の環境に左右されます。\n\n[b]6. 問題を見かけたら報告しましょう[/b]\n迷惑行為、チート、不具合の悪用は、試合中のプレイヤーメニュー、または試合後に戦績タブの該当試合から報告してください。\n\n[b]7. 違反への対応[/b]\ntemkosoftおよびtemkosoftが認めた者は、この規約またはオンライン利用規約への違反に対し、ポイントの取り消し、ランクのリセット、ランク戦やオンラインプレイの制限を行う場合があります。",
       "status": "draft",
       "note": ""
+    },
+    "ranked.f1fe7800ce638499": {
+      "source": "please read and scroll to the bottom to continue",
+      "ja": "全文を読み、下までスクロールしてください",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.445aea5d853f9635": {
+      "source": "after carefully reading, please accept or deny",
+      "ja": "内容を確認し、同意するか選んでください",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.91cc4c2983307bad": {
+      "source": "i do not accept",
+      "ja": "同意しません",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.83ff7cd30c0debdf": {
+      "source": "i accept these terms",
+      "ja": "規約に同意します",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.ff8f40df2c36a6fb": {
+      "source": "placement match %d of %d",
+      "ja": "順位決定戦 %d／%d試合目",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.7307b0ed5a1b3a60": {
+      "source": "rank reset in %dd %02dh %02dm %02ds",
+      "ja": "ランクリセットまで%d日%02d時間%02d分%02d秒",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.94330965053ebb7a": {
+      "source": "rank reset in %dh %02dm %02ds",
+      "ja": "ランクリセットまで%d時間%02d分%02d秒",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.bef44b98e886af88": {
+      "source": "rank reset in %dm %02ds",
+      "ja": "ランクリセットまで%d分%02d秒",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.da77fc9ea799b8d6": {
+      "source": "changes in %dh %02dm %02ds",
+      "ja": "切り替えまで%d時間%02d分%02d秒",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.1f8e80d260833b27": {
+      "source": "changes in %dm %02ds",
+      "ja": "切り替えまで%d分%02d秒",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.6162472e5fb40725": {
+      "source": "first to %d",
+      "ja": "%d点先取",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.908934053debf829": {
+      "source": "your region is not very active in %s",
+      "ja": "この地域の%sは参加者が少なめです",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.443dc0eb803d47c1": {
+      "source": "your region is currently somewhat active in %s",
+      "ja": "この地域の%sは参加者がいます",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.c07124d097420a44": {
+      "source": "your region is currently very active in %s",
+      "ja": "この地域の%sは参加者が多めです",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.658db39bd0d867f3": {
+      "source": "casual stages",
+      "ja": "カジュアル会場",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.f8f164b8dda510eb": {
+      "source": "competitive stages",
+      "ja": "競技会場",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.a28427ce510410bc": {
+      "source": "dream stages",
+      "ja": "夢の会場",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.8b1f62f1010c36cb": {
+      "source": "school gym (practice)",
+      "ja": "学校体育館（練習）",
+      "status": "draft",
+      "note": ""
     }
   }
 }

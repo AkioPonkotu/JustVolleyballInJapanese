@@ -107,6 +107,7 @@ def main():
         if rel == 'game/ui/tutorial_overlay.gd':
             patched = inject(patched, r'^func _fill_rich\([^\n]+\n?', 'text = TranslationServer.translate(text)')
         if rel == 'game/ui/menu.gd':
+            patched = patched.replace('String(rotation.get("pool", "stages"))', 'tr(String(rotation.get("pool", "stages")))')
             for expression, expected in [('OUTFIT_LABELS.get(_outfit, _outfit)', 2),
                                          ('BALL_LABELS.get(_ball_skin, _ball_skin)', 2)]:
                 if patched.count(expression) != expected:

@@ -12,6 +12,8 @@ func _ready() -> void:
 	checks["rank_entry_format"] = TranslationServer.translate("unlocks at level %d") % 10 == "レベル10で解放"
 	checks["rank_terms"] = TranslationServer.translate(OnlineTerms.RANKED_BODY).contains("ランクモードへようこそ")
 	checks["rank_terms_version_preserved"] = GameConfig.RANKED_TERMS_VERSION == 2
+	checks["rank_activity_format"] = Ranked.ACTIVITY_TEXT[2] % "2v2" == "この地域の2v2は参加者が多めです"
+	checks["rank_placement_format"] = Ranked.progress_text({"placed": false, "placement_left": 5}) == "順位決定戦 1／5試合目"
 	# This probe uses a custom user directory; exercise the official hotfix migration.
 	GameConfig.flush_saves()
 	var settings_path: String = GameConfig._settings_path
@@ -46,6 +48,9 @@ func _ready() -> void:
 	var guide = JSON.parse_string(FileAccess.get_file_as_string("res://game/ui/how_to_text.json"))
 	var body: String = guide.categories[9].groups[1].sections[0].body[0]
 	checks["guide_keys"] = body.contains("{kb:callout_9}") and body.contains("{kb:callout_10}") and body.contains("オンライン")
+	checks["high_five_guide"] = String(guide.categories[9].groups[1].sections[0].body[1]).contains("ハイタッチ")
+	checks["new_title"] = load("res://game/titles/title_catalog.gd").by_id("final_rally").text == "最後のラリー"
+	checks["terms_button"] = TranslationServer.translate("i accept these terms") == "規約に同意します"
 	await _check_callouts()
 	var page := GiftsPage.new()
 	page.position = Vector2(80, 80)

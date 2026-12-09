@@ -11,10 +11,10 @@
     "jvja/JVVolleyballJP-SemiBold.ttf",
     "jvja/JVVolleyballJP-ExtraBold.ttf"
   ],
-  "catalog_entries": 2720,
-  "unique_messages": 2516,
+  "catalog_entries": 2738,
+  "unique_messages": 2534,
   "message_context_counts": {
-    "default": 1900,
+    "default": 1918,
     "titles": 608,
     "ranks": 8
   },
@@ -151,10 +151,10 @@
     {
       "path": "game/net/ranked.gdc",
       "mode": "bsdiff",
-      "result_sha256": "ecc3e836edb0d3516bba6c8e6e08234b0e637eafcb944e24704b6562821dd3b6",
+      "result_sha256": "49aaed5c46b5f3c8d2143fc7378b3527d7d9c84a160932cdb4e955b7b856f8f7",
       "source_sha256": "9596c176cc20d5a84ee11afb6c264ea3ca21ac56cf126531ef8c75e3e1f72a26",
       "payload": "payload/e7e9aa08f79e1dd7.bsdiff",
-      "payload_sha256": "fd9c24ef2b582b9ce8b3cf2843abc367709d7519297709501e5057aafd3764a7"
+      "payload_sha256": "f601bd4ca496dabe9d62225dc9be3339781f8bb6b454c273f913675390841231"
     },
     {
       "path": "game/replay/replay_viewer.gdc",
@@ -271,10 +271,10 @@
     {
       "path": "game/ui/menu.gdc",
       "mode": "bsdiff",
-      "result_sha256": "df62ccb9ee401d2de71d68d376577fb9832c787f825884f2f015489fe073ac3e",
+      "result_sha256": "fa7b87ba5c516997a800ffcca16a842623ea65acc4db29ca95179d2c3bb5e84b",
       "source_sha256": "d1e9475fabf84dbbbee83514a94fdfef6ce5149d0978d2c4b066aba786b83745",
       "payload": "payload/8f67768eb20ca76f.bsdiff",
-      "payload_sha256": "868d0dc7843248b98d5d8be0838ad6970de55ca03a73b55c3737b9eb1c2f7ea6"
+      "payload_sha256": "f74095603f5aa532cdd95a6395e4f6dfe4c0695076183444307fe74f2652537e"
     },
     {
       "path": "game/ui/pause_menu.gdc",
@@ -411,9 +411,9 @@
     {
       "path": "jvja/messages.json",
       "mode": "add",
-      "result_sha256": "539ea9311a4deebc8982d3ab762c7e48bd76d628b944278bb0ee5eaa9620e67f",
+      "result_sha256": "e01672a41a1352528c33dc2199361b1527148f88608410426faf0a542cacecb4",
       "payload": "payload/a45272f1b4a0ddae.bin",
-      "payload_sha256": "539ea9311a4deebc8982d3ab762c7e48bd76d628b944278bb0ee5eaa9620e67f"
+      "payload_sha256": "e01672a41a1352528c33dc2199361b1527148f88608410426faf0a542cacecb4"
     },
     {
       "path": "jvja/rank_text.gd",
