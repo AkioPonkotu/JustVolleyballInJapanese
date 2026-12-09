@@ -91,6 +91,12 @@ def main():
                     return match.group()
                 return json.dumps(messages[source], ensure_ascii=False) if value == source else match.group()
             patched = TOKEN.sub(prefix, patched)
+        if rel == 'game/ui/restore_picker.gd':
+            patched = patched.replace(json.dumps('    (current)'), json.dumps(messages['    (current)'], ensure_ascii=False))
+        if rel in {'game/ui/menu.gd', 'game/ui/career_page.gd', 'game/ui/rank_change.gd', 'game/ui/rank_up.gd'}:
+            patched = patched.replace('Ranked.rank_name(', 'load("res://jvja/rank_text.gd").display_name(')
+        if rel == 'game/net/ranked.gd':
+            patched = patched.replace('else rank_name(next)', 'else String(TranslationServer.translate(rank_name(next), &"ranks"))')
         if rel == 'game/core/game_config.gd':
             anchor = 'TranslationServer.set_locale("en")'
             if patched.count(anchor) != 1:
@@ -178,12 +184,14 @@ def main():
             raise ValueError(f'Guide source changed at {entry["context"]}')
         node[key] = entry['ja']
         guide_count += 1
-    if guide_count != 203:
-        raise ValueError('This build expects every one of the 203 guide display fields')
+    if guide_count != 204:
+        raise ValueError('This build expects every one of the 204 guide display fields')
     replacements = {path: (compiled_dir / source.with_suffix('.gdc').name).read_bytes() for path, source in changed.items()}
     replacements['game/ui/how_to_text.json'] = json.dumps(guide, ensure_ascii=False, indent=1).encode()
     runtime_messages = {'': messages, 'titles': {entry['source']: entry['ja'] for ident, entry in entries.items() if ident.startswith('titles.')}}
+    runtime_messages['ranks'] = {entry['source']: entry['ja'] for ident, entry in entries.items() if ident.startswith('ranks.')}
     additions = {
+        'jvja/rank_text.gd': (ROOT / 'mod/rank_text.gd').read_bytes(),
         'jvja/bootstrap.gd': (ROOT / 'mod/bootstrap.gd').read_bytes(),
         'jvja/menu_layout.gd': (ROOT / 'mod/menu_layout.gd').read_bytes(),
         'jvja/messages.json': json.dumps(runtime_messages, ensure_ascii=False, sort_keys=True).encode(),

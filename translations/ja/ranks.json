@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "locale": "ja",
+  "domain": "ranks",
+  "entries": {
+    "ranks.d89400074e7763b0": {
+      "source": "novice",
+      "ja": "初心者",
+      "status": "draft",
+      "note": ""
+    },
+    "ranks.d70f6838cce70ead": {
+      "source": "rookie",
+      "ja": "ルーキー",
+      "status": "draft",
+      "note": ""
+    },
+    "ranks.8dd9ed10798ded82": {
+      "source": "amateur",
+      "ja": "アマチュア",
+      "status": "draft",
+      "note": ""
+    },
+    "ranks.f42133384b7ff3fc": {
+      "source": "semi-pro",
+      "ja": "セミプロ",
+      "status": "draft",
+      "note": ""
+    },
+    "ranks.07ed400759a0f606": {
+      "source": "pro",
+      "ja": "プロ",
+      "status": "draft",
+      "note": ""
+    },
+    "ranks.3a7aba3fbbd99fe9": {
+      "source": "all-star",
+      "ja": "オールスター",
+      "status": "draft",
+      "note": ""
+    },
+    "ranks.400464e9e99bb03f": {
+      "source": "national",
+      "ja": "ナショナル",
+      "status": "draft",
+      "note": ""
+    },
+    "ranks.c4c44d9b6bc1dd1f": {
+      "source": "unranked",
+      "ja": "ランクなし",
+      "status": "draft",
+      "note": ""
+    }
+  }
+}

@@ -68,7 +68,7 @@ def load_catalogs():
                 raise ValueError(f'Placeholders or markup differ: {ident}: {source!r}')
             if [t for t in TOKENS.findall(source) if t.startswith('%')] != [t for t in TOKENS.findall(japanese) if t.startswith('%')]:
                 raise ValueError(f'Positional format arguments changed order: {ident}')
-            if data['domain'] not in {'howto', 'titles'}:
+            if data['domain'] not in {'howto', 'titles', 'ranks'}:
                 if source in messages and messages[source] != japanese:
                     raise ValueError(f'Conflicting translations for shared message: {source!r}')
                 messages[source] = japanese

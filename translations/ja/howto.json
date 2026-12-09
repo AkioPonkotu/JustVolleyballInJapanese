@@ -1263,13 +1263,6 @@
       "status": "draft",
       "note": ""
     },
-    "howto.217bd56ec3db2acf": {
-      "context": "/categories/9/groups/1/sections/0/body/1",
-      "source": "remember, you have to be nice during online play, or bad things might happen.",
-      "ja": "オンラインでは、相手への思いやりを忘れずに。迷惑行為をすると、ペナルティを受けることがあります。",
-      "status": "draft",
-      "note": ""
-    },
     "howto.d3e688b06e2fa18d": {
       "context": "/categories/9/groups/2/title",
       "source": "settings and cameras",
@@ -1423,6 +1416,20 @@
       "ja": "オンライン対戦では、テキストチャットでやり取りできます。ただし試合は忙しいので、キーボードの {kb:callout_1} {kb:callout_2} {kb:callout_3} {kb:callout_4} {kb:callout_5} {kb:callout_6} {kb:callout_7} {kb:callout_9} {kb:callout_10}、コントローラーの {pad:callout_1} {pad:callout_2} {pad:callout_3} {pad:callout_4} でクイックチャットを使い、要求や気持ちを伝えることもできます。プロフィールの操作設定で、内容の変更、2つ目のキーの追加、割り当ての解除ができます。",
       "status": "draft",
       "note": "1.0.5: 新クイックチャットのキー表示を追加"
+    },
+    "howto.8c82c377c919b670": {
+      "context": "/categories/9/groups/1/sections/0/body/2",
+      "source": "remember, you have to be nice during online play, or bad things might happen.",
+      "ja": "オンラインでは、相手への思いやりを忘れずに。迷惑行為をすると、ペナルティを受けることがあります。",
+      "status": "draft",
+      "note": ""
+    },
+    "howto.84585c54bf8a0753": {
+      "source": "press {kb:callout_8} to put your hand up for a high five. walk up to someone with their hand up and press it too, and you'll slap hands. between rallies, a cpu will high five you back. moving away calls it off, and the player holding the ball to serve can't join in.",
+      "ja": "{kb:callout_8}を押すと、ハイタッチのために手を上げます。手を上げている相手に近づいて同じキーを押すと、ハイタッチできます。ラリーの合間にはCPUも応じてくれます。離れると中止します。サーブのためにボールを持っているプレイヤーは参加できません。",
+      "context": "/categories/9/groups/1/sections/0/body/1",
+      "status": "reviewed",
+      "note": "1.1.2 high-five guide"
     }
   }
 }

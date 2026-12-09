@@ -3,6 +3,6 @@
   "loader": "10.1.0",
   "engine": "1.2.0",
   "helper": "1.2.0",
-  "translation": "1.0.6.0",
+  "translation": "1.1.2.0",
   "apply_protocol": 1
 }

@@ -139,7 +139,7 @@ def main():
     report = {
         'build_id': manifest['game_build_id'], 'catalog_entries': len(entries), 'runtime_messages': manifest['unique_messages'],
         'message_context_counts': manifest['message_context_counts'],
-        'guide_display_fields': 203, 'required_japanese_codepoints': len(needed), 'missing_font_codepoints': missing,
+        'guide_display_fields': manifest['guide_display_fields'], 'required_japanese_codepoints': len(needed), 'missing_font_codepoints': missing,
         'install_restore_roundtrip': 'passed; original PCK restored byte for byte in disposable directory',
         'release_exe_without_python_uv_on_path': 'passed',
         'standalone_exe_without_external_patch_files': 'passed',

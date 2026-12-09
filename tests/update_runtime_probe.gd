@@ -4,8 +4,14 @@ extends Control
 var checks: Dictionary = {}
 
 func _ready() -> void:
-	checks["game_version_1_0_6"] = GameConfig.VERSION == "1.0.6"
-	checks["network_protocol_84"] = Net.PROTO == 84
+	checks["game_version_1_1_2"] = GameConfig.VERSION == "1.1.2"
+	checks["network_protocol_88"] = Net.PROTO == 88
+	checks["rank_pro_context"] = load("res://jvja/rank_text.gd").display_name("pro 3") == "プロ"
+	checks["rank_label_parsing_preserved"] = Ranked.rank_name("pro 3") == "pro" and Ranked.division_of("pro 3") == 3
+	checks["rank_progress_name"] = Ranked.next_text("semi-pro 1", "pro 3") == "プロ"
+	checks["rank_entry_format"] = TranslationServer.translate("unlocks at level %d") % 10 == "レベル10で解放"
+	checks["rank_terms"] = TranslationServer.translate(OnlineTerms.RANKED_BODY).contains("ランクモードへようこそ")
+	checks["rank_terms_version_preserved"] = GameConfig.RANKED_TERMS_VERSION == 2
 	# This probe uses a custom user directory; exercise the official hotfix migration.
 	GameConfig.flush_saves()
 	var settings_path: String = GameConfig._settings_path

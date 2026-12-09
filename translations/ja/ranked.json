@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "locale": "ja",
+  "domain": "ranked",
+  "entries": {
+    "ranked.a56cb3697c0c0be1": {
+      "source": "play 2 ranked matches",
+      "ja": "ランク戦を2試合プレイする",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.a645d4c93d7bdd0c": {
+      "source": "win 5 ranked matches",
+      "ja": "ランク戦で5勝する",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.a17e06b6fe5c4b7b": {
+      "source": "force 10ft line",
+      "ja": "アタックラインを常に表示",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.1402aa4cd9d1ec41": {
+      "source": "10ft line",
+      "ja": "アタックライン",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.dfb99934fd27250e": {
+      "source": "always show the 10ft line",
+      "ja": "アタックラインを常に表示する",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.67ddb6b7aa22248e": {
+      "source": "in a ranked match",
+      "ja": "ランク戦に参加中",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.334cc036de903081": {
+      "source": "that is a ranked match",
+      "ja": "ランク戦には参加できません",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.35e156b97e34186b": {
+      "source": "ranked mode agreement",
+      "ja": "ランクモードの利用規約",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.fe9c8d419c7186c5": {
+      "source": "your party's ranks are too far apart",
+      "ja": "パーティー内のランク差が大きすぎます",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.95580be7ae699564": {
+      "source": "currently unavailable",
+      "ja": "現在利用できません",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.ac4e2a3f888fa217": {
+      "source": "every player needs a profile",
+      "ja": "全員にプロフィールが必要です",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.d64e599d092309f2": {
+      "source": "every player needs level %d",
+      "ja": "全員がレベル%dに到達する必要があります",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.9b34cb71c11c955c": {
+      "source": "unlocks at level %d",
+      "ja": "レベル%dで解放",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.f31ce8a1906c654e": {
+      "source": "play %d more quick matches to unlock",
+      "ja": "クイックマッチをあと%d試合プレイすると解放",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.ad76e5a51cbc1cf8": {
+      "source": "needs your own copy of the game",
+      "ja": "自分で所有するゲーム本体が必要です",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.9f0a13de20217afa": {
+      "source": "cannot be ranked this season",
+      "ja": "今シーズンはランク戦に参加できません",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.a9072c53caa6d416": {
+      "source": "matchmaking penalty: %d:%02d",
+      "ja": "マッチング制限：%d:%02d",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.f396fe8d789c9af6": {
+      "source": "match over",
+      "ja": "試合終了",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.bedaede2f0a21cee": {
+      "source": "ranked mode",
+      "ja": "ランクモード",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.5bda8ca3b7113940": {
+      "source": "party size too big",
+      "ja": "パーティーの人数が多すぎます",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.63e9420594220b53": {
+      "source": "looking for a ranked match with friends",
+      "ja": "フレンドとランク戦を検索中",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.5adc2eaa412465b0": {
+      "source": "looking for a ranked match",
+      "ja": "ランク戦を検索中",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.89139d0a294a7484": {
+      "source": "%d RP",
+      "ja": "%d RP",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.71cae3ed1fb96bc5": {
+      "source": "on %s",
+      "ja": "対象：%s",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.ed816a894b996560": {
+      "source": "level %d",
+      "ja": "レベル%d",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.74774839535ba5e2": {
+      "source": "+%d levels",
+      "ja": "レベル+%d",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.65ac801f2bcc7303": {
+      "source": "select profile",
+      "ja": "プロフィールを選択",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.41546d9a12fab55e": {
+      "source": "lv %d  ->  lv %d",
+      "ja": "Lv%d → Lv%d",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.baffb7cb6acabf47": {
+      "source": "    (current)",
+      "ja": "    （使用中）",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.7d37cebbe339226c": {
+      "source": "give it to %s?",
+      "ja": "%sに受け取らせますか？",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.40e3dd67a6c2c39b": {
+      "source": "this can't be moved to another profile afterwards",
+      "ja": "受け取り後は別のプロフィールに移せません",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.9ca2301e7272f725": {
+      "source": "[b]welcome to ranked mode![/b]\n\n[b]1. ranked is experimental[/b]\nranked mode is new and is constantly being adjusted! matchmaking, points, ranks, rules, stages, and penalties are subject to keep changing over time so that the mode works properly and matches people together fairly. your rank or points may be corrected or reset as part of that work.\n\n[b]2. ranks and resets[/b]\neach mode (2v2, 4v4) has its own rank, per player profile, and ranks reset every month, on the 1st at 12:00 am eastern time. the ranked queue closes 30 minutes before each reset!\n\n[b]3. play to win, play fair[/b]\ncheating, macros, modified game files, exploiting bugs, throwing matches, trading wins, or boosting another player is not allowed. ranked matches are checked automatically, and cheating in ranked is always a permanent ban from the game, not just from ranked.\n\n[b]4. stay in your match[/b]\nleaving a ranked match counts as a loss, costs extra points, and applies a penalty to your account before you can queue up again.\n\n[b]5. matches that do not count[/b]\na match may be called off or left uncounted, for example when a player never loads in or when the two teams report different results. connection quality depends on the players in the match.\n\n[b]6. report what you see[/b]\nreport toxic behavior, cheating, or exploits from the players menu during a match, or afterwards from the match in your career tab!\n\n[b]7. enforcement[/b]\ntemkosoft & any party approved by temkosoft may remove points, reset a rank, or restrict ranked or online play for breaking this agreement or the online agreement.",
+      "ja": "[b]ランクモードへようこそ！[/b]\n\n[b]1. ランク戦は試験運用中です[/b]\nランクモードは新しい機能で、継続的に調整されます。適切で公平な対戦のため、マッチング、ポイント、ランク、ルール、ステージ、ペナルティは今後も変更されます。その一環として、ランクやポイントが修正・リセットされる場合があります。\n\n[b]2. ランクとリセット[/b]\nモード（2対2、4対4）ごと、プレイヤーのプロフィールごとにランクがあります。毎月1日の米国東部時間午前0時にリセットされ、その30分前にランク戦の受付を終了します。\n\n[b]3. 勝利を目指し、公平にプレイしましょう[/b]\nチート、マクロ、ゲームファイルの改変、不具合の悪用、故意の敗北、勝敗の取引、他のプレイヤーのランク上げは禁止です。ランク戦は自動的に検査されます。ランク戦での不正行為は、ランク戦だけでなくゲーム全体からの永久追放となります。\n\n[b]4. 試合を最後までプレイしましょう[/b]\nランク戦を途中で抜けると敗北扱いとなり、追加でポイントを失います。再び対戦を検索できるまで、アカウントにペナルティが適用されます。\n\n[b]5. 結果が記録されない試合[/b]\nプレイヤーが読み込みを完了しない場合や、両チームが異なる結果を報告した場合など、試合が中止されたり、結果が記録されなかったりすることがあります。接続品質は参加者の環境に左右されます。\n\n[b]6. 問題を見かけたら報告しましょう[/b]\n迷惑行為、チート、不具合の悪用は、試合中のプレイヤーメニュー、または試合後に戦績タブの該当試合から報告してください。\n\n[b]7. 違反への対応[/b]\ntemkosoftおよびtemkosoftが認めた者は、この規約またはオンライン利用規約への違反に対し、ポイントの取り消し、ランクのリセット、ランク戦やオンラインプレイの制限を行う場合があります。",
+      "status": "draft",
+      "note": ""
+    }
+  }
+}
