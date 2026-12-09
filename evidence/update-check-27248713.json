@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-09T14:01:40.676669+09:00",
+  "installed_build_id": "27248713",
+  "public_branch": {
+    "buildid": "27248713",
+    "timebuildupdated": "1796785810",
+    "timeupdated": "1796785862"
+  },
+  "public_depot": {
+    "download": "234085984",
+    "gid": "5560250652097681876",
+    "size": "292643668"
+  },
+  "patch_target_build_id": "27248713",
+  "game_version": "1.1.4",
+  "translation_version": "1.1.4.0",
+  "prior_patch_target": "27241327",
+  "changed_original_resources": [
+    "game/core/game_config.gdc",
+    "game/main/main.gdc",
+    "game/net/migrate.gdc",
+    "game/net/net.gdc",
+    "game/net/quick_play.gdc",
+    "game/net/ranked.gdc",
+    "game/ui/menu.gdc",
+    "game/ui/player_menu.gdc"
+  ],
+  "added_resources": 0,
+  "removed_resources": 0,
+  "changed_patch_targets": 6,
+  "new_display_strings_requiring_translation": 0,
+  "catalog_unchanged": true,
+  "patch_update_required": true,
+  "patch_update_completed": true,
+  "game_files_modified": false,
+  "actual_user_saves_modified": false,
+  "online_match_tested": false,
+  "news": [
+    {
+      "title": "1.1.2",
+      "date": 1796761325,
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592919",
+      "gid": "1851095567592919"
+    },
+    {
+      "title": "1.10",
+      "date": 1796756699,
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592702",
+      "gid": "1851095567592702"
+    },
+    {
+      "title": "Ranked Update - 1.10",
+      "date": 1796751314,
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592339",
+      "gid": "1851095567592339"
+    }
+  ],
+  "sources": [
+    "https://api.steamcmd.net/v1/info/5037200",
+    "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=5037200&count=3&maxlength=0"
+  ]
+}
