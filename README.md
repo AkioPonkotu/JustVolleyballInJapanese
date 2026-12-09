@@ -2,7 +2,7 @@
 
 Windows用の非公式MODです。
 
-対応版：1.1.2（Steam Build 27241327）。
+対応版：1.1.4（Steam Build 27248713）。
 
 ## 導入方法
 

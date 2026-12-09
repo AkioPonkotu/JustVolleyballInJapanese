@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "locale": "ja",
-  "game_build_id": "27241327",
-  "original_pck_sha256": "3030ad627dec1a3832ce845c62e901cf9386bde675c6e2d460060c0c3e47a956",
+  "game_build_id": "27248713",
+  "original_pck_sha256": "50bd8232864cc53190decc67d3b8c2b5178f895aad7e7e184943183957cb8503",
   "original_exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
   "compatibility_required": [
     "game/core/game_config.gdc",
@@ -87,10 +87,10 @@
     {
       "path": "game/core/game_config.gdc",
       "mode": "bsdiff",
-      "result_sha256": "164f629cd208a0f2487a4408083522924a2fcc33530d49192a6581a2662bdcb6",
-      "source_sha256": "1655cd655e8c095a9081f156ffab6bbc29831ec7402c54cafe3bfc9e943b6ffa",
+      "result_sha256": "291c73a966575a082aa11c64b54be489612585fc8cdd0b514b6ffd0708f41b05",
+      "source_sha256": "e3eca3cf7532897d0ecb4ae49f46030be3bdaf66c180d6692ce5da22bdcec160",
       "payload": "payload/2340d21339cea696.bsdiff",
-      "payload_sha256": "a7cd4387d279f952495b57c080a43407db34943534811a3147467501005fde5a"
+      "payload_sha256": "64147a0f165bbe618053ff9955df38460a976126d24d18a214a53f23cf53745f"
     },
     {
       "path": "game/core/gifts.gdc",
@@ -135,26 +135,26 @@
     {
       "path": "game/main/main.gdc",
       "mode": "bsdiff",
-      "result_sha256": "e270b583eab1772be5386f4fa81790cbe365086edd6569dd948b5ddf0c2020fe",
-      "source_sha256": "bf405180254c3ba2277733a12c94aa5d2098aa7ec7d209540a9dd9f717c3cd0e",
+      "result_sha256": "2614ffc6d9c2a771f998128b20581270eeb67c251ba90682353a185de967fb8a",
+      "source_sha256": "b6957a042b81cca673af4bca18c1044dd479037186dedb9ff40b0d6ed81e8603",
       "payload": "payload/a5c5329629927a5d.bsdiff",
-      "payload_sha256": "871a84073b2bca89d8e135ad02e3252d5935ee171803a21c9d1d2166f4f3a1a5"
+      "payload_sha256": "9f24a46b5f1b1bb2227d3db670336405182d5bd2b2f21adc63444e298d7e7180"
     },
     {
       "path": "game/net/net.gdc",
       "mode": "bsdiff",
-      "result_sha256": "e42674331f6f9aae262d40df971d0b3e302c60b54de4e0af0357b493cbdabc7b",
-      "source_sha256": "ae67da46b6191422fe239e5688acd2173cb2eec561e9bdd7ca74004e46908afe",
+      "result_sha256": "752d3316508c5c3856ef4abf3b5ef7a20a3e41bea85f543f232cbafc1fbffa23",
+      "source_sha256": "ce04d4ed4072a29fc825d97132e7fc7ccf2a2f4a149660b00b937d6c7595ad45",
       "payload": "payload/8dfa13644120157f.bsdiff",
-      "payload_sha256": "c0d97cc9d35667f2d0d872f063fccf421e734ff485437212c97d8aa886dc20fe"
+      "payload_sha256": "fe15f609a7f364ab9af8a1454e0ddfbd5127611d943b85fe4785e19248d710be"
     },
     {
       "path": "game/net/ranked.gdc",
       "mode": "bsdiff",
-      "result_sha256": "15af115e5ae55d8978d797d13765e14319b30a059dd1464091cc3ff730997e2a",
-      "source_sha256": "9596c176cc20d5a84ee11afb6c264ea3ca21ac56cf126531ef8c75e3e1f72a26",
+      "result_sha256": "0866367aa4bc41a57d43cacacbdec4919507ba560e1f5aa5296a4b2dc2a752d8",
+      "source_sha256": "56752f94938a770dff0045f9b913e058780c30d47382283e21aad4deecb43027",
       "payload": "payload/e7e9aa08f79e1dd7.bsdiff",
-      "payload_sha256": "fc389ff73d0603aefe6febe2d1339ec874978af6c0ca5e152c5760322fa0c1f5"
+      "payload_sha256": "c88f8d1dc12d98df1ceec574fd8e9b5a392abf1456acc807737cb04cea3a25d6"
     },
     {
       "path": "game/replay/replay_viewer.gdc",
@@ -271,10 +271,10 @@
     {
       "path": "game/ui/menu.gdc",
       "mode": "bsdiff",
-      "result_sha256": "fa7b87ba5c516997a800ffcca16a842623ea65acc4db29ca95179d2c3bb5e84b",
-      "source_sha256": "d1e9475fabf84dbbbee83514a94fdfef6ce5149d0978d2c4b066aba786b83745",
+      "result_sha256": "44427d25dcea7ad98ad4d4111dfa170731ca6c28d88f0668ef97a1bbcf1f6ef2",
+      "source_sha256": "27bb1519f5cd913b7bc2c0352acbd41e1b82e1fdb0397c2ec0b57e5271aaea88",
       "payload": "payload/8f67768eb20ca76f.bsdiff",
-      "payload_sha256": "f74095603f5aa532cdd95a6395e4f6dfe4c0695076183444307fe74f2652537e"
+      "payload_sha256": "aca013b838d47a1bd99d87b8282b9168361f319e1132ad533027c2414e37cde4"
     },
     {
       "path": "game/ui/pause_menu.gdc",
@@ -295,10 +295,10 @@
     {
       "path": "game/ui/player_menu.gdc",
       "mode": "bsdiff",
-      "result_sha256": "6da854430363161655dcb09af1ea42fb219955c7506072c7a1aeeb016bda4485",
-      "source_sha256": "7f1c8a7b1a594ecca7bebb32d4fe6f30a3611dc4657deeb191c634a46229dd50",
+      "result_sha256": "1d19eb68f08dd1b6182649a76f5d8c36d821019fb8402f8a3f84dea8f97fe3fd",
+      "source_sha256": "1765304ec6f36454c28047adddc1bb83969ad74eab746c783739d615545dab64",
       "payload": "payload/75b3548d8d4d0890.bsdiff",
-      "payload_sha256": "b45d9ab97085d74b895719c6602884f335b568af583d8cc0eca1886a4b06746b"
+      "payload_sha256": "2f0fd23a592c84e0375e57eb143aade4788b28214459f0cb47f023d358eae853"
     },
     {
       "path": "game/ui/rank_change.gdc",

@@ -4,7 +4,7 @@ extends Control
 var checks: Dictionary = {}
 
 func _ready() -> void:
-	checks["game_version_1_1_2"] = GameConfig.VERSION == "1.1.2"
+	checks["game_version_1_1_4"] = GameConfig.VERSION == "1.1.4"
 	checks["network_protocol_88"] = Net.PROTO == 88
 	checks["rank_pro_context"] = load("res://jvja/rank_text.gd").display_name("pro 3") == "プロ"
 	checks["rank_label_parsing_preserved"] = Ranked.rank_name("pro 3") == "pro" and Ranked.division_of("pro 3") == 3
