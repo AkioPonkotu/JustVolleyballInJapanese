@@ -302,6 +302,12 @@
       "ja": "学校体育館（練習）",
       "status": "draft",
       "note": ""
+    },
+    "ranked.eb36764e3cc42270": {
+      "source": "division %d",
+      "ja": "ディビジョン%d",
+      "status": "draft",
+      "note": ""
     }
   }
 }

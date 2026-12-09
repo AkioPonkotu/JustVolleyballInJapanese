@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "patched_resources": 51,
+  "untouched_resources": 14183,
+  "source_pck_sha256": "3030ad627dec1a3832ce845c62e901cf9386bde675c6e2d460060c0c3e47a956",
+  "patched_pck_sha256": "196b5ef39a1d9ad755e583ab5904476f8a8001cb5b16109515f4f5e74cfba0ec",
+  "original_matchmaking_and_physics_preserved": true
+}

@@ -12587,6 +12587,12 @@
     }
   ],
   "ranked.8b1f62f1010c36cb": [],
+  "ranked.eb36764e3cc42270": [
+    {
+      "path": "game/net/ranked.gd",
+      "line": 873
+    }
+  ],
   "ranks.d89400074e7763b0": [
     {
       "path": "game/net/ranked.gd",

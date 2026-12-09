@@ -12,6 +12,7 @@ func _ready() -> void:
 	checks["rank_entry_format"] = TranslationServer.translate("unlocks at level %d") % 10 == "レベル10で解放"
 	checks["rank_terms"] = TranslationServer.translate(OnlineTerms.RANKED_BODY).contains("ランクモードへようこそ")
 	checks["rank_terms_version_preserved"] = GameConfig.RANKED_TERMS_VERSION == 2
+	checks["rank_division_format"] = Ranked.division_text("pro 3") == "ディビジョン3"
 	checks["rank_activity_format"] = Ranked.ACTIVITY_TEXT[2] % "2v2" == "この地域の2v2は参加者が多めです"
 	checks["rank_placement_format"] = Ranked.progress_text({"placed": false, "placement_left": 5}) == "順位決定戦 1／5試合目"
 	# This probe uses a custom user directory; exercise the official hotfix migration.

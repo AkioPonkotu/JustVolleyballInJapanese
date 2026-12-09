@@ -11,10 +11,10 @@
     "jvja/JVVolleyballJP-SemiBold.ttf",
     "jvja/JVVolleyballJP-ExtraBold.ttf"
   ],
-  "catalog_entries": 2738,
-  "unique_messages": 2534,
+  "catalog_entries": 2739,
+  "unique_messages": 2535,
   "message_context_counts": {
-    "default": 1918,
+    "default": 1919,
     "titles": 608,
     "ranks": 8
   },
@@ -151,10 +151,10 @@
     {
       "path": "game/net/ranked.gdc",
       "mode": "bsdiff",
-      "result_sha256": "49aaed5c46b5f3c8d2143fc7378b3527d7d9c84a160932cdb4e955b7b856f8f7",
+      "result_sha256": "15af115e5ae55d8978d797d13765e14319b30a059dd1464091cc3ff730997e2a",
       "source_sha256": "9596c176cc20d5a84ee11afb6c264ea3ca21ac56cf126531ef8c75e3e1f72a26",
       "payload": "payload/e7e9aa08f79e1dd7.bsdiff",
-      "payload_sha256": "f601bd4ca496dabe9d62225dc9be3339781f8bb6b454c273f913675390841231"
+      "payload_sha256": "fc389ff73d0603aefe6febe2d1339ec874978af6c0ca5e152c5760322fa0c1f5"
     },
     {
       "path": "game/replay/replay_viewer.gdc",
@@ -411,9 +411,9 @@
     {
       "path": "jvja/messages.json",
       "mode": "add",
-      "result_sha256": "e01672a41a1352528c33dc2199361b1527148f88608410426faf0a542cacecb4",
+      "result_sha256": "f0aca93b15b2bbb47086c93c4bdb97704148a19f450e54238468c3be271b4a76",
       "payload": "payload/a45272f1b4a0ddae.bin",
-      "payload_sha256": "e01672a41a1352528c33dc2199361b1527148f88608410426faf0a542cacecb4"
+      "payload_sha256": "f0aca93b15b2bbb47086c93c4bdb97704148a19f450e54238468c3be271b4a76"
     },
     {
       "path": "jvja/rank_text.gd",

@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-09T09:13:41.348057+09:00",
+  "passed": true,
+  "source_pck_sha256": "196b5ef39a1d9ad755e583ab5904476f8a8001cb5b16109515f4f5e74cfba0ec",
+  "isolated_user_directory": true,
+  "script_errors": 0,
+  "screenshots": [
+    "menu-1.1.2.png",
+    "ranked-1.1.2.png",
+    "ranked-terms-1.1.2.png"
+  ],
+  "review": "Japanese main menu, ranked card including pro context and division, and ranked terms/controls fit without missing glyphs or clipping.",
+  "shutdown_errors": {
+    "visual": [
+      "ERROR: 1 RID allocations of type 'struct GLES3::Texture' were leaked at exit.",
+      "ERROR: Texture with GL ID of 33: leaked 8520 bytes.",
+      "ERROR: Parameter \"RenderingServer::get_singleton()\" is null."
+    ],
+    "visual-vanilla": [
+      "ERROR: 1 RID allocations of type 'struct GLES3::Texture' were leaked at exit.",
+      "ERROR: Texture with GL ID of 33: leaked 8520 bytes.",
+      "ERROR: Parameter \"RenderingServer::get_singleton()\" is null."
+    ]
+  },
+  "shutdown_errors_match_vanilla": true,
+  "online_match_tested": false
+}
