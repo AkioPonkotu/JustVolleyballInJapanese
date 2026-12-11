@@ -308,6 +308,12 @@
       "ja": "ディビジョン%d",
       "status": "draft",
       "note": ""
+    },
+    "ranked.f169c274c4fc050a": {
+      "source": "ranked mode (beta)",
+      "ja": "ランクモード（ベータ）",
+      "status": "draft",
+      "note": ""
     }
   }
 }

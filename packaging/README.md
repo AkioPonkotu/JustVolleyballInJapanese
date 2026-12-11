@@ -1,6 +1,6 @@
 # 単体EXE用の配布データ
 
-`patch-data/` は `tools/build_patch.py` が出力する、1.1.5（Steam Build ID 27296016）用の配布可能な差分データです。GitHub Actionsはゲーム本体なしでこれを検証し、ライセンスとともにEXEへ埋め込みます。
+`patch-data/` は `tools/build_patch.py` が出力する、1.1.6（Steam Build ID 27307740）用の配布可能な差分データです。GitHub Actionsはゲーム本体なしでこれを検証し、ライセンスとともにEXEへ埋め込みます。
 
 mainへのpush、またはmainを指定したActionsの手動実行で、検証に成功した `JustVolleyballJA.exe` をGitHub ReleasesのAssetsへ自動公開します。タグは `build-<実行番号>-<再実行番号>` とし、同じ実行を再実行した場合も既存の配布物を上書きせず、新しいReleaseを作成します。Release本文には利用ガイドを掲載します。Actionsのartifactにも引き続き30日間保存します。
 

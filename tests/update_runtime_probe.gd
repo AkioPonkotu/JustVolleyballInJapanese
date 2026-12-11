@@ -4,8 +4,8 @@ extends Control
 var checks: Dictionary = {}
 
 func _ready() -> void:
-	checks["game_version_1_1_5"] = GameConfig.VERSION == "1.1.5"
-	checks["network_protocol_89"] = Net.PROTO == 89
+	checks["game_version_1_1_6"] = GameConfig.VERSION == "1.1.6"
+	checks["network_protocol_90"] = Net.PROTO == 90
 	checks["rank_pro_context"] = load("res://jvja/rank_text.gd").display_name("pro 3") == "プロ"
 	checks["rank_label_parsing_preserved"] = Ranked.rank_name("pro 3") == "pro" and Ranked.division_of("pro 3") == 3
 	checks["rank_progress_name"] = Ranked.next_text("semi-pro 1", "pro 3") == "プロ"
@@ -13,7 +13,9 @@ func _ready() -> void:
 	checks["rank_terms"] = TranslationServer.translate(OnlineTerms.RANKED_BODY).contains("ランクモードへようこそ")
 	checks["rank_terms_version_preserved"] = GameConfig.RANKED_TERMS_VERSION == 2
 	checks["rank_division_format"] = Ranked.division_text("pro 3") == "ディビジョン3"
-	checks["rank_activity_format"] = Ranked.ACTIVITY_TEXT[2] % "2v2" == "この地域の2v2は参加者が多めです"
+	checks["rank_beta_title"] = TranslationServer.translate("ranked mode (beta)") == "ランクモード（ベータ）"
+	checks["rank_ping_classes_preserved"] = HostLine.MOST > 0 and load("res://game/net/link_log.gd").has_method("take")
+	checks["rank_retry_api_preserved"] = load("res://game/net/ranked.gd").has_method("tell") and Ranked.SAY_TRIES == 4
 	checks["rank_placement_format"] = Ranked.progress_text({"placed": false, "placement_left": 5}) == "順位決定戦 1／5試合目"
 	# This probe uses a custom user directory; exercise the official hotfix migration.
 	GameConfig.flush_saves()
