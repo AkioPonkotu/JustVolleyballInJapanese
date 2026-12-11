@@ -1,0 +1,40 @@
+{
+  "game_build_id": "27307740",
+  "game_version": "1.1.6",
+  "source_pck_sha256": "5f57eb12541e2ce69137b1556cffaeae6944698442817b8d81b6433edbb57a06",
+  "screenshots": [
+    {
+      "path": "evidence/screenshots/27307740-menu.png",
+      "sha256": "5aca8008d3ab8df74561dcb317729df98620d145d3ce81853accc2945c1b249a"
+    },
+    {
+      "path": "evidence/screenshots/27307740-ranked.png",
+      "sha256": "e11f09294a05abc49539a415fda5c846f29d56969a6c6c9b42117f24ec16b5b9"
+    },
+    {
+      "path": "evidence/screenshots/27307740-ranked-terms.png",
+      "sha256": "f32c850bef8eb716446ba21580cc7444c882b02554d6c0949a90b65496649d53"
+    }
+  ],
+  "visually_reviewed": true,
+  "observations": [
+    "Japanese main menu, gear and exit buttons fit",
+    "Ranked beta title, rank/division, rotation and search labels fit",
+    "Japanese ranked agreement renders without missing glyphs"
+  ],
+  "script_errors": 0,
+  "shutdown_errors": 3,
+  "saves": "isolated JVJA_27307740_Visual",
+  "online_match_tested": false,
+  "vanilla_shutdown_errors": [
+    "ERROR: 1 RID allocations of type 'struct GLES3::Texture' were leaked at exit.",
+    "ERROR: Texture with GL ID of 33: leaked 8520 bytes.",
+    "ERROR: Parameter \"RenderingServer::get_singleton()\" is null."
+  ],
+  "patched_shutdown_errors": [
+    "ERROR: 1 RID allocations of type 'struct GLES3::Texture' were leaked at exit.",
+    "ERROR: Texture with GL ID of 33: leaked 8520 bytes.",
+    "ERROR: Parameter \"RenderingServer::get_singleton()\" is null."
+  ],
+  "same_shutdown_errors_as_vanilla": true
+}

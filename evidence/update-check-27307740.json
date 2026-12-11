@@ -1,0 +1,54 @@
+{
+  "old_build": "27296016",
+  "new_build": "27307740",
+  "hashes": {
+    "volleyball.exe": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
+    "volleyball.pck": "12bf4928575b6ec447fec2b21dd1bf9a9768e64c9ce88695c6a6c1595ccb8130",
+    "volleyball.pck.ja-backup": "b9f7429411a20644c617e93fa09c5624c744c19b10d93169354cc4ee72cabb96"
+  },
+  "old_count": 14225,
+  "new_count": 14229,
+  "changed": [
+    ".godot/global_script_class_cache.cfg",
+    ".godot/uid_cache.bin",
+    "game/ball/ball_physics.gdc",
+    "game/core/career.gdc",
+    "game/core/game_config.gdc",
+    "game/main/main.gdc",
+    "game/net/backend.gdc",
+    "game/net/host_pick.gdc",
+    "game/net/leaver.gdc",
+    "game/net/migrate.gdc",
+    "game/net/net.gdc",
+    "game/net/quick_play.gdc",
+    "game/net/ranked.gdc",
+    "game/player/player.gdc",
+    "game/ui/menu.gdc",
+    "game/ui/pause_menu.gdc"
+  ],
+  "added": [
+    "game/net/host_line.gd.remap",
+    "game/net/host_line.gdc",
+    "game/net/link_log.gd.remap",
+    "game/net/link_log.gdc"
+  ],
+  "removed": [],
+  "affected": [
+    "game/core/career.gdc",
+    "game/core/game_config.gdc",
+    "game/main/main.gdc",
+    "game/net/net.gdc",
+    "game/net/ranked.gdc",
+    "game/ui/menu.gdc",
+    "game/ui/pause_menu.gdc"
+  ],
+  "payload_snapshot_valid": true,
+  "checked_at": "2026-12-11T15:09:40.255230+09:00",
+  "patch_update_required": true,
+  "translation_version": "1.1.6.0",
+  "official_news_url": "https://store.steampowered.com/news/app/5037200/view/1851729137117602",
+  "public_depot_manifest": "8915129059738027007",
+  "new_literals_reviewed": true,
+  "display_translation_added": "ranked mode (beta)",
+  "upstream_protocol": 90
+}

@@ -1,9 +1,9 @@
 {
-  "build_id": "27248713",
-  "catalog_entries": 2739,
-  "runtime_messages": 2535,
+  "build_id": "27307740",
+  "catalog_entries": 2740,
+  "runtime_messages": 2536,
   "message_context_counts": {
-    "default": 1919,
+    "default": 1920,
     "titles": 608,
     "ranks": 8
   },
@@ -21,8 +21,8 @@
   "updated_exe_reinstall_rejection": "passed",
   "tampered_pck_restore_rejection": "passed",
   "updated_exe_restore_rejection": "passed",
-  "unchanged_original_resource_entries": 14183,
+  "unchanged_original_resource_entries": 14184,
   "changed_resource_hashes": "all verified",
   "installed_game_modified": false,
-  "release_exe_sha256": "52b072d73d86f9a21c12f83ab5d8d6326a4a12c8027b02d68128222341f1babc"
+  "release_exe_sha256": "da593609785e7277c4ad80a8f8297d50817a96167e9b0f386adca1b0511a4d0f"
 }
