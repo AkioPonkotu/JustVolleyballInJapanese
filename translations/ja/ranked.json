@@ -314,6 +314,60 @@
       "ja": "ランクモード（ベータ）",
       "status": "draft",
       "note": ""
+    },
+    "ranked.a155440a72d15277": {
+      "source": "profiles can't be switched during a ranked search",
+      "ja": "ランク戦の検索中はプロフィールを変更できません",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.fdfbbe628b222a95": {
+      "source": "waiting for the other players",
+      "ja": "他のプレイヤーを待っています",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.7cad15d4112d1de6": {
+      "source": "ranks",
+      "ja": "ランク一覧",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.acdf3ed3196590ce": {
+      "source": "%s's connection to you is too slow for ranked (%d ms)",
+      "ja": "%sとの接続遅延が大きすぎるためランク戦に参加できません（%d ms）",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.995f8afe9b91d4bd": {
+      "source": "a party link measures %d ms",
+      "ja": "パーティー内の接続遅延は%d msです",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.5a4ac4caac301869": {
+      "source": "%ss play up to %d divisions above their own",
+      "ja": "%sは自分より最大%dディビジョン上の相手と対戦します",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.f275e265d3449bf4": {
+      "source": "rotation locked",
+      "ja": "ローテーション固定",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.15ac62bbf53239ef": {
+      "source": "lag switching / host abuse",
+      "ja": "故意の通信妨害／ホスト権限の悪用",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.69bfd495156812c4": {
+      "source": "- staff",
+      "ja": "- 運営スタッフ",
+      "status": "draft",
+      "note": ""
     }
   }
 }

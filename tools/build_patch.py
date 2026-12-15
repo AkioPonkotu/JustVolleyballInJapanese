@@ -95,6 +95,8 @@ def main():
             patched = patched.replace(json.dumps('    (current)'), json.dumps(messages['    (current)'], ensure_ascii=False))
         if rel in {'game/ui/menu.gd', 'game/ui/career_page.gd', 'game/ui/rank_change.gd', 'game/ui/rank_up.gd'}:
             patched = patched.replace('Ranked.rank_name(', 'load("res://jvja/rank_text.gd").display_name(')
+        if rel == 'game/ui/menu.gd':
+            patched = patched.replace('Ranked.rank_title(int(t))', 'String(TranslationServer.translate(Ranked.rank_title(int(t)), &"ranks"))')
         if rel == 'game/net/ranked.gd':
             patched = patched.replace('else rank_name(next)', 'else String(TranslationServer.translate(rank_name(next), &"ranks"))')
         if rel == 'game/core/game_config.gd':

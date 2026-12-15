@@ -1,0 +1,45 @@
+{
+  "old_build": "27307740",
+  "new_build": "27415229",
+  "changed": [
+    ".godot/global_script_class_cache.cfg",
+    ".godot/uid_cache.bin",
+    "game/character/character_portrait.gdc",
+    "game/character/model_rig.gdc",
+    "game/core/game_config.gdc",
+    "game/fx/shadow_sun.gdc",
+    "game/main/main.gdc",
+    "game/net/audit.gdc",
+    "game/net/backend.gdc",
+    "game/net/host_pick.gdc",
+    "game/net/leaver.gdc",
+    "game/net/migrate.gdc",
+    "game/net/mod.gdc",
+    "game/net/net.gdc",
+    "game/net/net_sync.gdc",
+    "game/net/online_terms.gdc",
+    "game/net/quick_play.gdc",
+    "game/net/ranked.gdc",
+    "game/net/reports.gdc",
+    "game/net/state_codec.gdc",
+    "game/ui/cfg_panel.gdc",
+    "game/ui/menu.gdc",
+    "game/ui/migration_cover.gdc",
+    "game/ui/stat_row.gdc"
+  ],
+  "added": [
+    "game/character/draw_merge.gd.remap",
+    "game/character/draw_merge.gdc"
+  ],
+  "removed": [],
+  "affected": [
+    "game/core/game_config.gdc",
+    "game/main/main.gdc",
+    "game/net/net.gdc",
+    "game/net/ranked.gdc",
+    "game/ui/cfg_panel.gdc",
+    "game/ui/menu.gdc"
+  ],
+  "patch_update_required": true,
+  "upstream_protocol": 91
+}
