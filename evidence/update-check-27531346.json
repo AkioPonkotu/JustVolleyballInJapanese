@@ -1,0 +1,21 @@
+{
+  "changed": [
+    "game/core/app_data.gdc",
+    "game/core/career.gdc",
+    "game/core/game_config.gdc",
+    "game/main/main.gdc",
+    "game/net/net.gdc",
+    "game/net/quick_play.gdc",
+    "game/net/ranked.gdc",
+    "game/replay/replay_recorder.gdc",
+    "game/replay/replay_viewer.gdc",
+    "game/ui/menu.gdc",
+    "game/ui/rank_change.gdc"
+  ],
+  "added": [],
+  "removed": [],
+  "old_build": "27415229",
+  "new_build": "27531346",
+  "patch_update_required": true,
+  "upstream_protocol": 92
+}

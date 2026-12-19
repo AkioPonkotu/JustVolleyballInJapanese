@@ -368,6 +368,30 @@
       "ja": "- 運営スタッフ",
       "status": "draft",
       "note": ""
+    },
+    "ranked.3644cb9b5e86179d": {
+      "source": "placed, now %s",
+      "ja": "順位決定完了、現在%s",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.2d4efb5b5e84604f": {
+      "source": "placement match",
+      "ja": "順位決定戦",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.27daed5bfb7ebd29": {
+      "source": "temporarily disabled",
+      "ja": "一時的に無効",
+      "status": "draft",
+      "note": ""
+    },
+    "ranked.4214c4473551d1b1": {
+      "source": "verification error",
+      "ja": "認証エラー",
+      "status": "draft",
+      "note": ""
     }
   }
 }

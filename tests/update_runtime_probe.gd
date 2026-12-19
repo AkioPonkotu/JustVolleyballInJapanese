@@ -4,8 +4,8 @@ extends Control
 var checks: Dictionary = {}
 
 func _ready() -> void:
-	checks["game_version_1_1_7"] = GameConfig.VERSION == "1.1.7"
-	checks["network_protocol_91"] = Net.PROTO == 91
+	checks["game_version_1_1_8"] = GameConfig.VERSION == "1.1.8"
+	checks["network_protocol_92"] = Net.PROTO == 92
 	checks["rank_pro_context"] = load("res://jvja/rank_text.gd").display_name("pro 3") == "プロ"
 	checks["rank_label_parsing_preserved"] = Ranked.rank_name("pro 3") == "pro" and Ranked.division_of("pro 3") == 3
 	checks["rank_progress_name"] = Ranked.next_text("semi-pro 1", "pro 3") == "プロ"

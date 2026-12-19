@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "locale": "ja",
-  "game_build_id": "27415229",
-  "original_pck_sha256": "5427b9905694aeba0b0130c7756696ff00553082b1804aac4c4ec790806de27d",
+  "game_build_id": "27531346",
+  "original_pck_sha256": "a41d15091196fe3ca73cdd326afe62b3caffb3fb693f04c6058b82c92442b62e",
   "original_exe_sha256": "224a5ea56536081b84369a0e90590a688a8510fefcc24ab84af1a31b3e052435",
   "compatibility_required": [
     "game/core/game_config.gdc",
@@ -11,10 +11,10 @@
     "jvja/JVVolleyballJP-SemiBold.ttf",
     "jvja/JVVolleyballJP-ExtraBold.ttf"
   ],
-  "catalog_entries": 2749,
-  "unique_messages": 2545,
+  "catalog_entries": 2753,
+  "unique_messages": 2549,
   "message_context_counts": {
-    "default": 1929,
+    "default": 1933,
     "titles": 608,
     "ranks": 8
   },
@@ -79,18 +79,18 @@
     {
       "path": "game/core/career.gdc",
       "mode": "bsdiff",
-      "result_sha256": "d9017e621b3eb4d67c6e43cb706b740c1e15d47c9884636198a7c9b76d3d4f6b",
-      "source_sha256": "96e65b20563938125e670f90015b2f5a6c0c87c5d6b00506512cd8624a9c433c",
+      "result_sha256": "43ff1ae14053f6fab8d300bd3a25e9e152c4a9b84c427ad0cd0bb644ab21272b",
+      "source_sha256": "a08c3a2e0ca1a43a86b769446bfdb2f02d53cc1c34c1d40b22ed75c7337f7ddf",
       "payload": "payload/40a7f317003c24ae.bsdiff",
-      "payload_sha256": "785305ad81caa4af6539baf1a67c236fd7c6b38636d8a15d052dbb319014068e"
+      "payload_sha256": "43e8f7d303848130b7ed97a0bf00d51f49db409d609cd4a00ae2a3ee9ae1c9a0"
     },
     {
       "path": "game/core/game_config.gdc",
       "mode": "bsdiff",
-      "result_sha256": "fcc92eccbb569e943c6f98d89f9f4b872d13b682e135b1dc71c544c7fa21a5e3",
-      "source_sha256": "7b5587d6a8af49b88647988f836eda3831bdc2c0ee65009955b78fc871883a8a",
+      "result_sha256": "3cbbc7bb46ae65ee274dd926bdbd44d1f9240c9080f99a02004f22fd32732f49",
+      "source_sha256": "e0aa8210757a814c5782a94788fd68af1f730a5445617dc93e050bc1f3ecd98b",
       "payload": "payload/2340d21339cea696.bsdiff",
-      "payload_sha256": "a4a96624b2bd425e462c59cc256e704dc4d0bf71f75fbc73051f2b2c8005db80"
+      "payload_sha256": "99bc189c6389e551e8b044cc36077643e8f45e891ea814b0605a8e35a017bc72"
     },
     {
       "path": "game/core/gifts.gdc",
@@ -135,42 +135,42 @@
     {
       "path": "game/main/main.gdc",
       "mode": "bsdiff",
-      "result_sha256": "c0b94572bed30366dd128d10b954f2405394bc07e4593e30d23cbeace4228d25",
-      "source_sha256": "7a1b62a32a93f38eaf25968487f1b2a872ad6a8a30663155292d0449cec5f181",
+      "result_sha256": "2697ae3853dd46503164ba92e20cf2f5de30bb6d1e53bbf8cc2616f36e53c193",
+      "source_sha256": "55a2d85ddfbfe10467eec5067be590ed398f723d12576bc96b3f149b6d1173d6",
       "payload": "payload/a5c5329629927a5d.bsdiff",
-      "payload_sha256": "37ed63700c7fec4d3a24248ec99d187545bcd6f6dfface221f7f549aaa4cb122"
+      "payload_sha256": "de4da37e74643c277de4566806ca4ba9274209cd9fa259e92a055c5df9b51941"
     },
     {
       "path": "game/net/net.gdc",
       "mode": "bsdiff",
-      "result_sha256": "bf695548aaa5bc65166e8e7fa8e195382a73ab013a273179f99c865f694d0c9d",
-      "source_sha256": "9b287916437701e725dbd1dd41a8a2f975415b6707824ebe60aa21175e3e87f4",
+      "result_sha256": "db3ef2a24356c12027bfa2b1b738fecc05a2e3c04eae5ee786b9b3cb8485ba75",
+      "source_sha256": "c41de03562180887b839aa7d17c9bebaa6467d93332a8019d222da2013613cad",
       "payload": "payload/8dfa13644120157f.bsdiff",
-      "payload_sha256": "c01b1f3156ad336dfff6875ad0fe3e338e4a0f4ef59d0d064efca3c7797be643"
+      "payload_sha256": "a61891747963cfcc87216c80f7535d203e713a4577ec6ef143f9fe8d5952ebfd"
     },
     {
       "path": "game/net/quick_play.gdc",
       "mode": "bsdiff",
-      "result_sha256": "baeb9721c1347042d46ee6df86e07bfe73187735960e24d06566d1207df80915",
-      "source_sha256": "d29f25c0a4c623df70f81ed0d88b2c0e779012440be1ab3f532a284c5e98634b",
+      "result_sha256": "b6b550bb4b9b7a09eee7d69d82bb9c47c5a6f37cf5d4c694fe5beb6cf72cfa9f",
+      "source_sha256": "45bb1ecd38a1db84abc11421134066b8c7279806815b2b9af616a8f253c3658b",
       "payload": "payload/4f4b5b2f5fb9a8e6.bsdiff",
-      "payload_sha256": "88e0dcbfbe9829fbe300b9ea201e5d8aaee6c3003a7c44c342ea7f41c9fa7ace"
+      "payload_sha256": "fbf394133cddc8acf4022454e4bfb9fd58d8d8bd2f5b533cd6f4570bfe5c8074"
     },
     {
       "path": "game/net/ranked.gdc",
       "mode": "bsdiff",
-      "result_sha256": "eeaaf79508aaf330d76983aa23b99d4b94f11ad8aaf353d72a2bc1272702b363",
-      "source_sha256": "e45993fb9d28c86b8758bc65539b887ca9e002963cd3e929110149f7070a0b6e",
+      "result_sha256": "cb86a5cd05b9141ca6021152987ceb7ea478ecdcd9bbe436bef3033e6596e674",
+      "source_sha256": "6e26ab6e3c6478aa052fcdba9025f5baef30fc14756f3696002f1eeae9c2505f",
       "payload": "payload/e7e9aa08f79e1dd7.bsdiff",
-      "payload_sha256": "bd6e604689e702cb84761392ad68aa1e2b271e1961e362bb4382be4bc3156622"
+      "payload_sha256": "31c62278e5fe8c12c5b866fdde8261551db6accb8c56a018a4fa76f92229b0d1"
     },
     {
       "path": "game/replay/replay_viewer.gdc",
       "mode": "bsdiff",
-      "result_sha256": "aea76a57358d973fcc457f3d30322ef8a329ccf0b6987a179856552fbc7b6bdb",
-      "source_sha256": "0a0a7d20115771464c1e1b1ad613b96f77980abc340fe73b6f79865a8317a3d5",
+      "result_sha256": "4f2bc809f0c820c3156b0bcd1f96ca9df498b26a50cf81342efc81f7e3b8ce3a",
+      "source_sha256": "f07dc39fb1991246eaf31001c8d24d491c727e49c92a8a877d39c4e4bba52c1d",
       "payload": "payload/21a958db39c62e5e.bsdiff",
-      "payload_sha256": "69ca45ddc9f33e1a8bd72adb990d7be94fd032f314fbeab81b5553afe4e8b035"
+      "payload_sha256": "8ec2be8001d34afe99b10dcdc286c414a5665081389ef5e8ba349d02988f960b"
     },
     {
       "path": "game/shop/shop.gdc",
@@ -279,10 +279,10 @@
     {
       "path": "game/ui/menu.gdc",
       "mode": "bsdiff",
-      "result_sha256": "da7a270b6bad9a6fc30a3acb5c3da9f74e5109005f4c9b6f017c50c2134447a3",
-      "source_sha256": "8064a329db76a189699beaf41fe997a03ee8a19a68e9cf5fb58c54ca737d6e9c",
+      "result_sha256": "a41f955b8bb5648317051bafbfbf3b474ee1df2108e1d42fe62fd9323b0bfea0",
+      "source_sha256": "c45e6793c29d0689b110d71557f9bf168d0dfdb336d9f72a4f77c1059925ee16",
       "payload": "payload/8f67768eb20ca76f.bsdiff",
-      "payload_sha256": "b62e37651d8e846f7017258729e5a6379b03d6dce76a9c3cbaf505cfde9bc284"
+      "payload_sha256": "5925b16f8a0810ab12ca5903a42bc9c16a3b14128d632e2c3defb9f64c0c9a91"
     },
     {
       "path": "game/ui/pause_menu.gdc",
@@ -311,10 +311,10 @@
     {
       "path": "game/ui/rank_change.gdc",
       "mode": "bsdiff",
-      "result_sha256": "c05c663d4fe13dfd75a7a3987b05d9cd1ef6ae4c47ca71f07b4d74ce44e43b86",
-      "source_sha256": "5c6307fde79dbc784d2f3cb9d45851f7d601252b3b8abf81b2fa72de7806cb1d",
+      "result_sha256": "b4f3bd50bbf38fca5e37efc6a35fe73f51a69ee6633addb523065ee506e88326",
+      "source_sha256": "e7a5ec50b9dcd6ace7aa8552b8803d1c7fa1d1db921a411ea54f50efd766d6e8",
       "payload": "payload/b5bef8c0b98c8179.bsdiff",
-      "payload_sha256": "aecf2c813a865160c39b2fb8a42210dbd7a5840c3a1dcaebd473c049d676fd08"
+      "payload_sha256": "c2d32ca83929d34558768c852674c274f9b0a9851efa79fdd3a395e87f289331"
     },
     {
       "path": "game/ui/rank_up.gdc",
@@ -419,9 +419,9 @@
     {
       "path": "jvja/messages.json",
       "mode": "add",
-      "result_sha256": "f3454be67268a097387b20f1a5e52261e92344fe44bb6036ec9c5d1bb58956c2",
+      "result_sha256": "379892d8c283dad835a1ca95cf07cdae66d2b3b816d409456077a767ed203495",
       "payload": "payload/a45272f1b4a0ddae.bin",
-      "payload_sha256": "f3454be67268a097387b20f1a5e52261e92344fe44bb6036ec9c5d1bb58956c2"
+      "payload_sha256": "379892d8c283dad835a1ca95cf07cdae66d2b3b816d409456077a767ed203495"
     },
     {
       "path": "jvja/rank_text.gd",
